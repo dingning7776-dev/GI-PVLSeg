@@ -1,8 +1,9 @@
 PROJECT:
   NAME: "GI-PVLSeg"
-  PHASE: 1
+  PHASE: 2
   BASELINE_COMMIT: "31d222078d799e5de190def61819d3466118d554"
-  SCHEMA_ONLY: true
+  STAGE1_HEAD: "0d40ffb91eb5b3c5aa45c247bfb4dc64121376c7"
+  SCHEMA_ONLY: false
 
 DATA:
   DATASET: "BUSI"
@@ -42,14 +43,34 @@ MODEL_CONTRACT:
   FROZEN_VISION_ENCODER: true
   FROZEN_TEXT_ENCODER: true
 
+MODEL:
+  GI_PVL:
+    ENABLED: true
+    GLOBAL_TEXT_TOKEN_INDEX: 0
+    RETURN_COMPRESSED_AUX: true
+    DEBUG_FULL_AUX: false
+
+LOSS:
+  GI_ATTENTION:
+    ENABLED: true
+    FAR_WEIGHT: 1.0                 # initial engineering value; not experimentally optimized
+    INSIDE_WEIGHT: 0.5              # initial engineering value; not experimentally optimized
+    CONFLICT_WEIGHT: 0.1            # initial engineering value; not experimentally optimized
+    STD_GUARD_WEIGHT: 0.01          # initial engineering value; not experimentally optimized
+    MIN_INSIDE_MASS: 0.35           # initial engineering value; not experimentally optimized
+    STD_FLOOR: 0.25                 # initial engineering value; not experimentally optimized
+    MAX_MEAN_STD: 0.8               # initial engineering value; not experimentally optimized
+    SOFT_MARGIN_PIXELS: 32.0        # initial engineering value; not experimentally optimized
+    CONNECTED_TO_TRAIN_LOOP: false
+
 CRITERION_PLACEHOLDERS:
   CONNECTED: false
   ONLY_COMPONENT_ALLOWED_TO_CONSUME_OBB: true
   GI_PVL:
-    ENABLED: false
+    ENABLED: true
     CENTER_TOLERANCE_BAND: null
     EXTENT_TOLERANCE_BAND: null
-    ANTI_VARIANCE_INFLATION: null
+    ANTI_VARIANCE_INFLATION: "global_mean_score_std_guard"
   DOPC:
     ENABLED: false
     GEOMETRY: "differentiable_moments"
