@@ -142,6 +142,35 @@ def pixel_to_normalized_matrix(size: Size2D) -> np.ndarray:
     )
 
 
+def patch_center_grid_torch(
+    image_size: Size2D,
+    patch_grid_size: Size2D,
+    *,
+    dtype: torch.dtype = torch.float32,
+    device: torch.device | str | None = None,
+) -> torch.Tensor:
+    """Return [grid_h, grid_w, 2] image-pixel patch centers.
+
+    This is the direct patch-grid counterpart of the Stage 1 pixel-center,
+    align_corners=False resize convention.
+    """
+
+    image_height, image_width = _validate_size(image_size, "image_size")
+    grid_height, grid_width = _validate_size(patch_grid_size, "patch_grid_size")
+    x_centers = (
+        (torch.arange(int(grid_width), device=device, dtype=dtype) + 0.5)
+        * (image_width / grid_width)
+        - 0.5
+    )
+    y_centers = (
+        (torch.arange(int(grid_height), device=device, dtype=dtype) + 0.5)
+        * (image_height / grid_height)
+        - 0.5
+    )
+    grid_y, grid_x = torch.meshgrid(y_centers, x_centers, indexing="ij")
+    return torch.stack((grid_x, grid_y), dim=-1)
+
+
 def normalized_to_pixel_matrix(size: Size2D) -> np.ndarray:
     return np.linalg.inv(pixel_to_normalized_matrix(size))
 

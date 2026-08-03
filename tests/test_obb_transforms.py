@@ -18,6 +18,7 @@ from utils.obb_geometry import (
     obb_parameters,
     pixel_to_normalized_matrix,
     pixel_transform_to_torch_theta,
+    patch_center_grid_torch,
     resize_matrix,
     rotation_matrix,
     transform_obbs,
@@ -43,6 +44,16 @@ class TestOBBTransforms(unittest.TestCase):
         expected = np.array([[-0.5, -0.5], [223.5, 223.5]])
         np.testing.assert_allclose(
             transform_points(source_boundaries, matrix), expected, atol=1e-12
+        )
+
+    def test_patch_center_grid_uses_align_corners_false_pixel_centers(self) -> None:
+        grid = patch_center_grid_torch((64, 32), (4, 2), dtype=torch.float64)
+        self.assertEqual(tuple(grid.shape), (4, 2, 2))
+        torch.testing.assert_close(
+            grid[0, 0], torch.tensor([7.5, 7.5], dtype=torch.float64)
+        )
+        torch.testing.assert_close(
+            grid[-1, -1], torch.tensor([23.5, 55.5], dtype=torch.float64)
         )
 
     def test_horizontal_and_vertical_flip(self) -> None:
