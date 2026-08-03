@@ -1,0 +1,70 @@
+PROJECT:
+  NAME: "GI-PVLSeg"
+  PHASE: 1
+  BASELINE_COMMIT: "31d222078d799e5de190def61819d3466118d554"
+  SCHEMA_ONLY: true
+
+DATA:
+  DATASET: "BUSI"
+  WEAK_MANIFEST: null
+  EVAL_MANIFEST: null
+  OUTPUT_SIZE: [224, 224]
+  ALLOWED_MANIFEST_FIELDS:
+    - sample_id
+    - image_path
+    - text
+    - obb_corners
+    - original_width
+    - original_height
+    - split
+    - annotation_provenance
+  ALLOWED_TEXT_PROVENANCE:
+    - clinical
+    - image-only
+    - obb
+    - template
+  REQUIRE_PIXEL_ANNOTATION_INDEPENDENT_TEXT: true
+  BLOCK_UNKNOWN_TEXT_PROVENANCE: true
+
+TRANSFORM:
+  COORDINATES: "pixel_center"
+  HOMOGENEOUS_MATRIX: true
+  ALIGN_CORNERS: false
+  HORIZONTAL_FLIP_PROBABILITY: 0.0
+  VERTICAL_FLIP_PROBABILITY: 0.0
+  ROTATION_DEGREES: 0.0
+  SEED: 137
+
+MODEL_CONTRACT:
+  CONNECTED: false
+  OBB_IN_FORWARD: false
+  OBB_AS_ATTENTION_MASK: false
+  FROZEN_VISION_ENCODER: true
+  FROZEN_TEXT_ENCODER: true
+
+CRITERION_PLACEHOLDERS:
+  CONNECTED: false
+  ONLY_COMPONENT_ALLOWED_TO_CONSUME_OBB: true
+  GI_PVL:
+    ENABLED: false
+    CENTER_TOLERANCE_BAND: null
+    EXTENT_TOLERANCE_BAND: null
+    ANTI_VARIANCE_INFLATION: null
+  DOPC:
+    ENABLED: false
+    GEOMETRY: "differentiable_moments"
+    CENTER_REGRESSION: "tolerance_band"
+    EXTENT_REGRESSION: "tolerance_band"
+    ORIENTATION_REPRESENTATION: "cos2theta_sin2theta"
+    ANISOTROPY_DISABLE_THRESHOLD: null
+    MAX_PROJECTION: false
+    MINIMUM_FUSION: false
+    INVERSE_AFFINE: false
+  ULSG:
+    ENABLED: false
+
+RUNTIME:
+  TRAINING_ENABLED: false
+  CHECKPOINT_DOWNLOAD_ENABLED: false
+  CUDA_ENABLED: false
+  CPU_SYNTHETIC_TESTS_ONLY: true
