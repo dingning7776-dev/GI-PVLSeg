@@ -1,8 +1,9 @@
 PROJECT:
   NAME: "GI-PVLSeg"
-  PHASE: 2
+  PHASE: 3
   BASELINE_COMMIT: "31d222078d799e5de190def61819d3466118d554"
   STAGE1_HEAD: "0d40ffb91eb5b3c5aa45c247bfb4dc64121376c7"
+  STAGE2_HEAD: "0839e7b4f862716c6befdace1d17f2ce99977003"
   SCHEMA_ONLY: false
 
 DATA:
@@ -49,6 +50,9 @@ MODEL:
     GLOBAL_TEXT_TOKEN_INDEX: 0
     RETURN_COMPRESSED_AUX: true
     DEBUG_FULL_AUX: false
+  POSTERIOR:
+    TRAIN_SAMPLES: 2               # initial engineering value; not experimentally optimized
+    RETURN_SAMPLE_DIM_FIRST: false
 
 LOSS:
   GI_ATTENTION:
@@ -62,6 +66,29 @@ LOSS:
     MAX_MEAN_STD: 0.8               # initial engineering value; not experimentally optimized
     SOFT_MARGIN_PIXELS: 32.0        # initial engineering value; not experimentally optimized
     CONNECTED_TO_TRAIN_LOOP: false
+  DOPC:
+    ENABLED: true
+    CENTER_WEIGHT: 1.0                       # initial engineering value; not experimentally optimized
+    EXTENT_WEIGHT: 1.0                       # initial engineering value; not experimentally optimized
+    ORIENTATION_WEIGHT: 0.5                  # initial engineering value; not experimentally optimized
+    VARIANCE_WEIGHT: 0.25                    # initial engineering value; not experimentally optimized
+    PRESENCE_WEIGHT: 0.5                     # initial engineering value; not experimentally optimized
+    FAR_BACKGROUND_WEIGHT: 0.5               # initial engineering value; not experimentally optimized
+    CENTER_TOL_MAJOR: 0.25                   # initial engineering value; not experimentally optimized
+    CENTER_TOL_MINOR: 0.25                   # initial engineering value; not experimentally optimized
+    MAJOR_RATIO_MIN: 0.25                    # initial engineering value; not experimentally optimized
+    MAJOR_RATIO_MAX: 1.25                    # initial engineering value; not experimentally optimized
+    MINOR_RATIO_MIN: 0.25                    # initial engineering value; not experimentally optimized
+    MINOR_RATIO_MAX: 1.25                    # initial engineering value; not experimentally optimized
+    ANISOTROPY_THRESHOLD: 0.15               # initial engineering value; not experimentally optimized
+    PRESENCE_TOPK_RATIO: 0.1                 # initial engineering value; not experimentally optimized
+    PRESENCE_MIN_TOPK: 4                     # initial engineering value; not experimentally optimized
+    PRESENCE_MAX_TOPK: 64                    # initial engineering value; not experimentally optimized
+    PRESENCE_FLOOR: 0.6                      # initial engineering value; not experimentally optimized
+    INSTANCE_SUPPORT_MARGIN_PIXELS: 8.0      # initial engineering value; not experimentally optimized
+    FAR_BACKGROUND_MARGIN_PIXELS: 16.0       # initial engineering value; not experimentally optimized
+    GEOMETRY_MASS_FLOOR: 0.01                # initial engineering value; not experimentally optimized
+    CONNECTED_TO_TRAIN_LOOP: false
 
 CRITERION_PLACEHOLDERS:
   CONNECTED: false
@@ -72,12 +99,12 @@ CRITERION_PLACEHOLDERS:
     EXTENT_TOLERANCE_BAND: null
     ANTI_VARIANCE_INFLATION: "global_mean_score_std_guard"
   DOPC:
-    ENABLED: false
+    ENABLED: true
     GEOMETRY: "differentiable_moments"
     CENTER_REGRESSION: "tolerance_band"
     EXTENT_REGRESSION: "tolerance_band"
     ORIENTATION_REPRESENTATION: "cos2theta_sin2theta"
-    ANISOTROPY_DISABLE_THRESHOLD: null
+    ANISOTROPY_DISABLE_THRESHOLD: 0.15
     MAX_PROJECTION: false
     MINIMUM_FUSION: false
     INVERSE_AFFINE: false
