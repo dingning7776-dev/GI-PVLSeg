@@ -81,8 +81,9 @@ class GIPVLAux:
 
 @dataclass
 class GIPVLModelOutput:
-    """Training output; posterior geometry is intentionally out of scope."""
+    """Training output with optional canonical [B, K, H, W] posterior logits."""
 
     seg_logits: torch.Tensor
     softcon_loss: torch.Tensor
     gi_aux: GIPVLAux
+    seg_logit_samples: Optional[torch.Tensor] = None

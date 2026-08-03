@@ -17,6 +17,7 @@ from torch.nn import functional as F
 
 from .gi_outputs import GIPVLAux, GIPVLModelOutput
 from .gi_pvl_adapter import GIPVLAdapter
+from .posterior_outputs import collect_stochastic_logits, validate_num_samples
 from .scale_block import ScaleBlock
 
 
@@ -260,6 +261,7 @@ class GICustomCLIP(nn.Module):
         return -(soft_targets * log_probabilities).sum(dim=-1).mean()
 
     def forward(self, image, text, num_samples=30):
+        sample_count = validate_num_samples(num_samples)
         batch, _, height, width = image.shape
         _ = self.logit_scale.exp()
         tokenized_prompts = self.tokenizer(text).to(self.device)
@@ -272,7 +274,7 @@ class GICustomCLIP(nn.Module):
             image_features, text_features, gi_aux = self.encode_text_image(
                 tokenized_prompts, prompts, image, return_gi_aux=True
             )
-            segmentation_logits, _ = self.compute_seg_logits(
+            first_segmentation_logits, _ = self.compute_seg_logits(
                 image_features, text_features, batch, height, width
             )
             patch_features = image_features[:, 1:, :]
@@ -295,10 +297,30 @@ class GICustomCLIP(nn.Module):
                 logits_per_text, soft_targets.T
             )
             softcon_loss = (loss_image_to_text + loss_text_to_image) / 2
+
+            def sample_segmentation_once():
+                sampled_image_features, sampled_text_features = self.encode_text_image(
+                    tokenized_prompts, prompts, image
+                )
+                sampled_logits, _ = self.compute_seg_logits(
+                    sampled_image_features,
+                    sampled_text_features,
+                    batch,
+                    height,
+                    width,
+                )
+                return sampled_logits
+
+            segmentation_samples = collect_stochastic_logits(
+                sample_segmentation_once,
+                sample_count,
+                first_sample=first_segmentation_logits,
+            )
             return GIPVLModelOutput(
-                seg_logits=segmentation_logits,
+                seg_logits=segmentation_samples[:, 0],
                 softcon_loss=softcon_loss,
                 gi_aux=gi_aux,
+                seg_logit_samples=segmentation_samples,
             )
 
         # The fixed baseline performs and discards one regular stochastic pass
@@ -310,16 +332,16 @@ class GICustomCLIP(nn.Module):
             image_features, text_features, batch, height, width
         )
 
-        segmentation_samples = []
-        for _ in range(num_samples):
+        def sample_segmentation_once():
             image_features, text_features = self.encode_text_image(
                 tokenized_prompts, prompts, image
             )
             segmentation_logits, _ = self.compute_seg_logits(
                 image_features, text_features, batch, height, width
             )
-            segmentation_samples.append(segmentation_logits)
-        return torch.stack(segmentation_samples, dim=0)
+            return segmentation_logits
+
+        return collect_stochastic_logits(sample_segmentation_once, sample_count)
 
 
 def build_gi_pvlseg_unimedclip(cfg):
