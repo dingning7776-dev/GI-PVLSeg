@@ -18,6 +18,7 @@ from torch.nn import functional as F
 from .gi_outputs import GIPVLAux, GIPVLModelOutput
 from .gi_pvl_adapter import GIPVLAdapter
 from .posterior_outputs import collect_stochastic_logits, validate_num_samples
+from .semantic_outputs import SemanticFeatureAux
 from .scale_block import ScaleBlock
 
 
@@ -107,6 +108,12 @@ class GICustomCLIP(nn.Module):
         self.gate_init = cfg.MODEL.GATE_INIT
         global_query_index = cfg.MODEL.GI_PVL.GLOBAL_TEXT_TOKEN_INDEX
         debug_full_aux = cfg.MODEL.GI_PVL.DEBUG_FULL_AUX
+        semantic_aux_cfg = getattr(cfg.MODEL, "SEMANTIC_AUX", None)
+        self.return_semantic_aux_during_train = bool(
+            semantic_aux_cfg is not None
+            and semantic_aux_cfg.ENABLED
+            and semantic_aux_cfg.RETURN_DURING_TRAIN
+        )
 
         self.mask_head = nn.Sequential(
             nn.Linear(self.text_proj_dim, self.text_proj_dim),
@@ -297,6 +304,17 @@ class GICustomCLIP(nn.Module):
                 logits_per_text, soft_targets.T
             )
             softcon_loss = (loss_image_to_text + loss_text_to_image) / 2
+            semantic_aux = None
+            if self.return_semantic_aux_during_train:
+                semantic_text_features = F.normalize(text_features, dim=-1)
+                semantic_aux = SemanticFeatureAux(
+                    patch_features=patch_features,
+                    text_features=semantic_text_features,
+                    patch_grid_hw=(height // self.patch_size, width // self.patch_size),
+                    feature_dtype=patch_features.dtype,
+                    feature_normalized=True,
+                )
+                semantic_aux.validate()
 
             def sample_segmentation_once():
                 sampled_image_features, sampled_text_features = self.encode_text_image(
@@ -321,6 +339,7 @@ class GICustomCLIP(nn.Module):
                 softcon_loss=softcon_loss,
                 gi_aux=gi_aux,
                 seg_logit_samples=segmentation_samples,
+                semantic_aux=semantic_aux,
             )
 
         # The fixed baseline performs and discards one regular stochastic pass

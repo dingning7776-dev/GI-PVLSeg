@@ -11,6 +11,8 @@ from typing import Optional, Sequence
 
 import torch
 
+from .semantic_outputs import SemanticFeatureAux
+
 
 @dataclass
 class ProbAttentionSpatialAux:
@@ -87,3 +89,4 @@ class GIPVLModelOutput:
     softcon_loss: torch.Tensor
     gi_aux: GIPVLAux
     seg_logit_samples: Optional[torch.Tensor] = None
+    semantic_aux: Optional[SemanticFeatureAux] = None

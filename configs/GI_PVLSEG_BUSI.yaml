@@ -1,9 +1,10 @@
 PROJECT:
   NAME: "GI-PVLSeg"
-  PHASE: 3
+  PHASE: 4
   BASELINE_COMMIT: "31d222078d799e5de190def61819d3466118d554"
   STAGE1_HEAD: "0d40ffb91eb5b3c5aa45c247bfb4dc64121376c7"
   STAGE2_HEAD: "0839e7b4f862716c6befdace1d17f2ce99977003"
+  STAGE3_HEAD: "d6cb4872789a6d2f2787cebca31167ffa443321c"
   SCHEMA_ONLY: false
 
 DATA:
@@ -53,6 +54,10 @@ MODEL:
   POSTERIOR:
     TRAIN_SAMPLES: 2               # initial engineering value; not experimentally optimized
     RETURN_SAMPLE_DIM_FIRST: false
+  SEMANTIC_AUX:
+    ENABLED: true
+    RETURN_DURING_TRAIN: true
+    RETURN_DURING_INFERENCE: false
 
 LOSS:
   GI_ATTENTION:
@@ -89,6 +94,25 @@ LOSS:
     FAR_BACKGROUND_MARGIN_PIXELS: 16.0       # initial engineering value; not experimentally optimized
     GEOMETRY_MASS_FLOOR: 0.01                # initial engineering value; not experimentally optimized
     CONNECTED_TO_TRAIN_LOOP: false
+  ULSG:
+    ENABLED: true
+    LOCAL_WEIGHT: 1.0                       # initial engineering value; not experimentally optimized
+    BACKGROUND_WEIGHT: 0.5                  # initial engineering value; not experimentally optimized
+    TEMPERATURE: 0.07                       # initial engineering value; not experimentally optimized
+    BACKGROUND_MARGIN: 0.2                  # initial engineering value; not experimentally optimized
+    FG_TOPK_RATIO: 0.2                      # initial engineering value; not experimentally optimized
+    FG_TOPK_MIN: 2                          # initial engineering value; not experimentally optimized
+    FG_TOPK_MAX: 16                         # initial engineering value; not experimentally optimized
+    BG_TOPK_RATIO: 0.1                      # initial engineering value; not experimentally optimized
+    BG_TOPK_MIN: 2                          # initial engineering value; not experimentally optimized
+    BG_TOPK_MAX: 16                         # initial engineering value; not experimentally optimized
+    MIN_RELIABILITY_MASS: 0.05              # initial engineering value; not experimentally optimized
+    MIN_INSIDE_PATCHES: 2                   # initial engineering value; not experimentally optimized
+    FAR_WEIGHT_THRESHOLD: 0.8               # initial engineering value; not experimentally optimized
+    INSIDE_SUPPORT_THRESHOLD: 0.5           # initial engineering value; not experimentally optimized
+    SOFT_MARGIN_PIXELS: 16.0                # initial engineering value; not experimentally optimized
+    DETACH_RELIABILITY_WEIGHTS: true
+    CONNECTED_TO_TRAIN_LOOP: false
 
 CRITERION_PLACEHOLDERS:
   CONNECTED: false
@@ -109,7 +133,7 @@ CRITERION_PLACEHOLDERS:
     MINIMUM_FUSION: false
     INVERSE_AFFINE: false
   ULSG:
-    ENABLED: false
+    ENABLED: true
 
 RUNTIME:
   TRAINING_ENABLED: false
