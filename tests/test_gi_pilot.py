@@ -54,6 +54,41 @@ class TestRealPilotContract(unittest.TestCase):
         with mock.patch.object(sys, "argv", arguments), self.assertRaises(SystemExit):
             train_gi_pvlseg.parse_arguments()
 
+    def test_memory_gate_requires_real_b2(self):
+        arguments = [
+            "train_gi_pvlseg.py",
+            "--config-file", "configs/GI_PVLSEG_BUSI.yaml",
+            "--output-dir", "unused",
+            "--backbone-weight", "unimed_clip_vit_b16.pt",
+            "--initialization", "foundation_only",
+            "--train-manifest", "train.jsonl",
+            "--validation-manifest", "validation.jsonl",
+            "--validation-ground-truth-dir", "validation_targets",
+            "--memory-gate-only",
+            "--actual-batch-size", "2",
+            "--posterior-samples", "2",
+        ]
+        with mock.patch.object(sys, "argv", arguments):
+            parsed = train_gi_pvlseg.parse_arguments()
+        self.assertTrue(parsed.memory_gate_only)
+        self.assertEqual(parsed.actual_batch_size, 2)
+
+    def test_memory_gate_rejects_batch_one(self):
+        arguments = [
+            "train_gi_pvlseg.py",
+            "--config-file", "configs/GI_PVLSEG_BUSI.yaml",
+            "--output-dir", "unused",
+            "--backbone-weight", "unimed_clip_vit_b16.pt",
+            "--initialization", "foundation_only",
+            "--train-manifest", "train.jsonl",
+            "--validation-manifest", "validation.jsonl",
+            "--validation-ground-truth-dir", "validation_targets",
+            "--memory-gate-only",
+            "--actual-batch-size", "1",
+        ]
+        with mock.patch.object(sys, "argv", arguments), self.assertRaises(SystemExit):
+            train_gi_pvlseg.parse_arguments()
+
     def test_real_cli_rejects_task_initialization(self):
         arguments = [
             "train_gi_pvlseg.py",
@@ -78,6 +113,28 @@ class TestRealPilotContract(unittest.TestCase):
             ]
         )
         self.assertEqual(train_gi_pvlseg.eligible_training_indices(dataset), [0, 1])
+        self.assertEqual(train_gi_pvlseg.positive_training_indices(dataset), [0])
+
+    def test_softcon_gate_prefers_broad_normalized_obb_support(self):
+        records = []
+        for sample_id, width, height, side in (
+            ("small", 100, 100, 20),
+            ("large", 100, 100, 60),
+            ("medium", 200, 100, 60),
+        ):
+            records.append(
+                {
+                    "sample_id": sample_id,
+                    "original_width": width,
+                    "original_height": height,
+                    "obb_corners": [[[0, 0], [side, 0], [side, side], [0, side]]],
+                    "annotation_provenance": provenance("positive_with_obb"),
+                }
+            )
+        dataset = SimpleNamespace(records=records)
+        self.assertEqual(
+            train_gi_pvlseg.softcon_gate_training_indices(dataset), [1, 2]
+        )
 
     def test_metric_empty_convention_matches_official_evaluation(self):
         empty = np.zeros((8, 8), dtype=bool)

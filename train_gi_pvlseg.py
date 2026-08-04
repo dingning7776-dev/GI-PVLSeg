@@ -88,12 +88,19 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--validation-ground-truth-dir")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument(
+        "--memory-gate-only",
+        action="store_true",
+        help="Run exactly one real BUSI B=2/K=2 optimizer step and stop.",
+    )
     args = parser.parse_args()
     if args.initialization == "foundation_only" and args.task_checkpoint is not None:
         parser.error("foundation_only forbids --task-checkpoint")
     if args.initialization == "task_checkpoint_audit" and args.task_checkpoint is None:
         parser.error("task_checkpoint_audit requires --task-checkpoint")
     real_mode = args.train_manifest is not None
+    if args.preflight_only and args.memory_gate_only:
+        parser.error("--preflight-only and --memory-gate-only are mutually exclusive")
     if real_mode:
         if args.initialization != "foundation_only":
             parser.error("real weak-supervision mode requires foundation_only")
@@ -101,16 +108,19 @@ def parse_arguments() -> argparse.Namespace:
             parser.error("real and synthetic modes are mutually exclusive")
         if args.validation_manifest is None or args.validation_ground_truth_dir is None:
             parser.error("real pilot requires validation manifest and ground-truth directory")
-        if args.actual_batch_size != 1:
-            parser.error("Stage 7 pilot requires actual batch size 1")
+        required_batch_size = 2 if args.memory_gate_only else 1
+        if args.actual_batch_size != required_batch_size:
+            parser.error(
+                f"this real-data mode requires actual batch size {required_batch_size}"
+            )
         if not 1 <= args.epochs <= 3:
             parser.error("Stage 7 pilot epochs must be in [1, 3]")
     elif not args.dry_run and args.synthetic_steps <= 0:
         parser.error(
             "select --train-manifest, --dry-run, or --synthetic-steps"
         )
-    elif args.preflight_only:
-        parser.error("--preflight-only is restricted to real pilot mode")
+    elif args.preflight_only or args.memory_gate_only:
+        parser.error("real-data gates are restricted to real pilot mode")
     if args.synthetic_steps < 0:
         parser.error("--synthetic-steps cannot be negative")
     return args
@@ -134,6 +144,36 @@ def eligible_training_indices(dataset: GIWeakDataset) -> list[int]:
         for index, record in enumerate(dataset.records)
         if parse_annotation_status(record["annotation_provenance"]) in eligible
     ]
+
+
+def positive_training_indices(dataset: GIWeakDataset) -> list[int]:
+    """Return deterministic positive samples suitable for the B=2 SoftCon gate."""
+    return [
+        index
+        for index, record in enumerate(dataset.records)
+        if parse_annotation_status(record["annotation_provenance"])
+        is SampleAnnotationStatus.POSITIVE_WITH_OBB
+    ]
+
+
+def softcon_gate_training_indices(dataset: GIWeakDataset) -> list[int]:
+    """Choose two deterministic positives with the broadest normalized OBB support."""
+
+    def normalized_area(index: int) -> float:
+        record = dataset.records[index]
+        image_area = float(record["original_width"] * record["original_height"])
+        instance_areas = []
+        for corners in record["obb_corners"]:
+            twice_area = sum(
+                float(corners[point][0]) * float(corners[(point + 1) % 4][1])
+                - float(corners[(point + 1) % 4][0]) * float(corners[point][1])
+                for point in range(4)
+            )
+            instance_areas.append(abs(twice_area) / 2.0)
+        return max(instance_areas, default=0.0) / image_area
+
+    positives = positive_training_indices(dataset)
+    return sorted(positives, key=lambda index: (-normalized_area(index), index))[:2]
 
 
 def _move_training_batch(batch: dict[str, object], device: str) -> dict[str, object]:
@@ -340,14 +380,21 @@ def run_real_pilot(
         for index, record in enumerate(train_dataset.records)
         if index not in set(eligible_indices)
     ]
+    gate_mode = bool(args.memory_gate_only)
+    loader_indices = (
+        softcon_gate_training_indices(train_dataset) if gate_mode else eligible_indices
+    )
+    if gate_mode and len(loader_indices) != 2:
+        raise RuntimeError("B=2 memory gate requires two positive_with_obb samples")
     generator = torch.Generator().manual_seed(args.seed)
     train_loader = DataLoader(
-        Subset(train_dataset, eligible_indices),
-        batch_size=1,
-        shuffle=True,
+        Subset(train_dataset, loader_indices),
+        batch_size=args.actual_batch_size,
+        shuffle=not gate_mode,
         num_workers=0,
         collate_fn=GIWeakDataset.collate_fn,
         generator=generator,
+        drop_last=gate_mode,
     )
     validation_dataset = GIEvalDataset(
         args.validation_manifest,
@@ -400,15 +447,26 @@ def run_real_pilot(
             step_log.update(epoch=epoch, batch_index=batch_index, preflight=(not preflight_passed))
             logger.write(step_log)
             preflight_passed = True
-            if args.preflight_only:
+            if args.preflight_only or gate_mode:
+                if gate_mode and not (
+                    bool(result.log["local_softcon_active"])
+                    and bool(result.log["global_softcon_active"])
+                ):
+                    raise RuntimeError(
+                        "B=2/K=2 gate did not activate both Local and Global SoftCon"
+                    )
                 preflight_report = {
                     "status": "passed",
-                    "mode": "one_batch_forward_backward",
+                    "mode": (
+                        "real_b2_k2_memory_gate"
+                        if gate_mode
+                        else "one_batch_forward_backward"
+                    ),
                     "initialization": "foundation_only",
-                    "actual_batch_size": 1,
+                    "actual_batch_size": args.actual_batch_size,
                     "posterior_samples": posterior_samples,
                     "amp": True,
-                    "sample_id": batch["sample_id"][0],
+                    "sample_ids": list(batch["sample_id"]),
                     "loss_total": float(result.log["loss_total"]),
                     "loss_gi_total": float(result.log["loss_gi_total"]),
                     "loss_dopc_total": float(result.log["loss_dopc_total"]),
@@ -419,7 +477,10 @@ def run_real_pilot(
                     "gradient_norm": float(result.log["gradient_norm"]),
                     "peak_memory_mib": float(result.log["peak_memory"]),
                 }
-                (output_dir / "preflight_report.json").write_text(
+                report_name = (
+                    "memory_gate_report.json" if gate_mode else "preflight_report.json"
+                )
+                (output_dir / report_name).write_text(
                     json.dumps(preflight_report, indent=2, sort_keys=True) + "\n",
                     encoding="utf-8",
                 )
@@ -642,21 +703,45 @@ def main() -> None:
         json.dumps(metadata, indent=2, sort_keys=True), encoding="utf-8"
     )
     if real_mode:
-        report = run_real_pilot(
-            args=args,
-            config=config,
-            model=model,
-            criterion=criterion,
-            optimizer=optimizer,
-            scheduler=scheduler,
-            scaler=scaler,
-            output_dir=output_dir,
-            posterior_samples=posterior_samples,
-            amp=bool(amp),
-            initialization_path=initialization_path,
-            initialization_sha256=initialization_sha256,
-        )
+        try:
+            report = run_real_pilot(
+                args=args,
+                config=config,
+                model=model,
+                criterion=criterion,
+                optimizer=optimizer,
+                scheduler=scheduler,
+                scaler=scaler,
+                output_dir=output_dir,
+                posterior_samples=posterior_samples,
+                amp=bool(amp),
+                initialization_path=initialization_path,
+                initialization_sha256=initialization_sha256,
+            )
+        except torch.cuda.OutOfMemoryError as error:
+            if not args.memory_gate_only:
+                raise
+            free_bytes, total_bytes = torch.cuda.mem_get_info()
+            report = {
+                "status": "failed_oom",
+                "mode": "real_b2_k2_memory_gate",
+                "initialization": "foundation_only",
+                "actual_batch_size": args.actual_batch_size,
+                "posterior_samples": posterior_samples,
+                "amp": bool(amp),
+                "device_name": torch.cuda.get_device_name(),
+                "device_total_memory_mib": total_bytes / 2**20,
+                "device_free_memory_after_oom_mib": free_bytes / 2**20,
+                "peak_memory_mib": torch.cuda.max_memory_allocated() / 2**20,
+                "error": str(error),
+            }
+            (output_dir / "memory_gate_report.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
         print("GI_REAL_PILOT=" + json.dumps(report, sort_keys=True))
+        if report.get("status") == "failed_oom":
+            raise SystemExit(2)
         return
     logger = ScalarJSONLLogger(output_dir / "steps.jsonl")
     optimizer.zero_grad(set_to_none=True)
