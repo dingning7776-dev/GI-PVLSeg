@@ -19,6 +19,8 @@ STAGE6_MODULES = {
 LATER_STAGE_MODULES = {
     "test_busi_percentage_aliases",
     "test_busi_percentage_manifests",
+    "test_gi_formal_metrics",
+    "test_gi_formal_training_contract",
     "test_gi_foundation_only",
     "test_gi_stage7_data",
     "test_gi_pilot",
