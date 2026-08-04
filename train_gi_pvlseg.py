@@ -1,6 +1,7 @@
-"""Synthetic-only Stage 6 training entry for GI-PVLSeg.
+"""Auditable GI-PVLSeg training entry.
 
-This entry intentionally has no real-data dataset or manifest integration.
+Stage 6 synthetic task-checkpoint audits remain available, while every formal
+weak-supervision invocation must select ``foundation_only`` initialization.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from tools.audit_real_model import (
     OFFICIAL_TASK_SHA256,
     OFFICIAL_TASK_SIZE,
     audit_weight_file,
+    enforce_foundation_only,
     load_task_checkpoint,
     strict_load,
     synchronize_model_runtime_device,
@@ -65,8 +67,17 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--amp", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--backbone-weight", required=True)
-    parser.add_argument("--task-checkpoint", required=True)
+    parser.add_argument(
+        "--initialization",
+        choices=("foundation_only", "task_checkpoint_audit"),
+        default="task_checkpoint_audit",
+    )
+    parser.add_argument("--task-checkpoint")
     args = parser.parse_args()
+    if args.initialization == "foundation_only" and args.task_checkpoint is not None:
+        parser.error("foundation_only forbids --task-checkpoint")
+    if args.initialization == "task_checkpoint_audit" and args.task_checkpoint is None:
+        parser.error("task_checkpoint_audit requires --task-checkpoint")
     if not args.dry_run and args.synthetic_steps <= 0:
         parser.error(
             "real-data mode is unavailable: use --dry-run or --synthetic-steps"
@@ -185,21 +196,34 @@ def main() -> None:
         expected_sha256=OFFICIAL_BACKBONE_SHA256,
         remote_path=OFFICIAL_BACKBONE_REMOTE_PATH,
     )
-    task_audit = audit_weight_file(
-        args.task_checkpoint,
-        expected_size=OFFICIAL_TASK_SIZE,
-        expected_sha256=OFFICIAL_TASK_SHA256,
-        remote_path=OFFICIAL_TASK_REMOTE_PATH,
-    )
     from trainers import gi_pvlseg_unimedclip as model_module
 
     with patch.object(
         model_module, "download_gi_checkpoint", return_value=args.backbone_weight
     ):
         model = model_module.build_gi_pvlseg_unimedclip(config)
-    _, official_state = load_task_checkpoint(args.task_checkpoint)
-    strict_report = strict_load(model, official_state)
-    del official_state
+    if args.initialization == "foundation_only":
+        enforce_foundation_only(args.task_checkpoint)
+        task_audit = None
+        strict_report = {
+            "strict": False,
+            "load_performed": False,
+            "reason": "foundation_only",
+        }
+        initialization_path = str(Path(args.backbone_weight).resolve())
+        initialization_sha256 = OFFICIAL_BACKBONE_SHA256
+    else:
+        task_audit = audit_weight_file(
+            args.task_checkpoint,
+            expected_size=OFFICIAL_TASK_SIZE,
+            expected_sha256=OFFICIAL_TASK_SHA256,
+            remote_path=OFFICIAL_TASK_REMOTE_PATH,
+        )
+        _, official_state = load_task_checkpoint(args.task_checkpoint)
+        strict_report = strict_load(model, official_state)
+        del official_state
+        initialization_path = str(Path(args.task_checkpoint).resolve())
+        initialization_sha256 = OFFICIAL_TASK_SHA256
     model.to(args.device)
     synchronize_model_runtime_device(model, args.device)
     criterion = build_joint_criterion(config).to(args.device)
@@ -222,7 +246,7 @@ def main() -> None:
             grad_scaler=scaler,
             restore_rng=True,
         )
-        if restored["official_initialization_sha256"] != OFFICIAL_TASK_SHA256:
+        if restored["official_initialization_sha256"] != initialization_sha256:
             raise RuntimeError("Resume checkpoint official initialization mismatch")
         state = GITrainingState(
             epoch=int(restored["epoch"]),
@@ -232,6 +256,7 @@ def main() -> None:
 
     metadata = {
         "mode": "SYNTHETIC_AUDIT_ONLY",
+        "initialization": args.initialization,
         "dry_run": args.dry_run,
         "official_backbone": backbone_audit,
         "official_task_checkpoint": task_audit,
@@ -292,8 +317,8 @@ def main() -> None:
             micro_step=state.micro_step,
             best_metric=None,
             config_snapshot=dict(config),
-            official_initialization_checkpoint=str(Path(args.task_checkpoint).resolve()),
-            official_initialization_sha256=OFFICIAL_TASK_SHA256,
+            official_initialization_checkpoint=initialization_path,
+            official_initialization_sha256=initialization_sha256,
             git_commit=_git_commit(),
             training_data_manifest_sha256=SYNTHETIC_MANIFEST_SHA256,
         )

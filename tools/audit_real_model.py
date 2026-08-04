@@ -43,6 +43,16 @@ OFFICIAL_BACKBONE_SIZE = 2_351_297_307
 OFFICIAL_TASK_SIZE = 1_008_268_370
 
 
+def enforce_foundation_only(task_checkpoint: str | Path | None) -> None:
+    """Reject every task-level checkpoint in the formal weak-supervision path."""
+
+    if task_checkpoint is not None:
+        raise RuntimeError(
+            "foundation_only forbids task checkpoints, including official BUSI "
+            "MedCLIPSeg checkpoints trained with pixel masks"
+        )
+
+
 def sha256_file(path: str | Path, chunk_size: int = 8 * 1024 * 1024) -> str:
     digest = hashlib.sha256()
     with Path(path).open("rb") as handle:
