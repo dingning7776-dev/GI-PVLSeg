@@ -53,6 +53,9 @@ FORBIDDEN_COLLAPSED_KEYS = frozenset(
 FORBIDDEN_PATH_COMPONENTS = frozenset(
     {"label", "labels", "mask", "masks", "gt", "ground_truth", "ground-truth"}
 )
+ALLOWED_NON_PIXEL_LABEL_KEYS = frozenset(
+    {"source_split_label", "experiment_label"}
+)
 
 
 class ManifestValidationError(ValueError):
@@ -64,6 +67,8 @@ def _collapsed(value: str) -> str:
 
 
 def _is_forbidden_key(key: str) -> bool:
+    if key in ALLOWED_NON_PIXEL_LABEL_KEYS:
+        return False
     value = _collapsed(key)
     if value in FORBIDDEN_COLLAPSED_KEYS:
         return True

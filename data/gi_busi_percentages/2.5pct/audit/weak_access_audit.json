@@ -1,0 +1,547 @@
+{
+  "access_count": 125,
+  "access_log": [
+    {
+      "api": "open",
+      "path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_percentages/2.5pct/train/weak_train.jsonl"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/102_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/102_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/10_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/10_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/110_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/110_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/111_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/111_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/112_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/112_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/116_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/116_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/117_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/117_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/127_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/127_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/130_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/130_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/130_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/130_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/136_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/136_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/139_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/139_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/13_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/13_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/142_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/142_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/145_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/145_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/146_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/146_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/150_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/150_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/157_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/157_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/165_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/165_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/173_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/173_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/176_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/176_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/177_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/177_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/192_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/192_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/196_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/196_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/201_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/201_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/204_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/204_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/206_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/206_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/207_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/207_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/209_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/209_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/212_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/212_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/218_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/218_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/22_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/22_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/250_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/250_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/261_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/261_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/265_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/265_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/279_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/279_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/280_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/280_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/320_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/320_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/324_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/324_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/328_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/328_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/338_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/338_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/33_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/33_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/342_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/342_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/345_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/345_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/350_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/350_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/35_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/35_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/35_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/35_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/39_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/39_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/3_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/3_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/423_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/423_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/42_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/42_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/436_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/436_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/61_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/61_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/73_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/73_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/77_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/77_benign.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/7_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/7_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/83_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/83_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/8_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/8_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/93_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/93_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/93_normal.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/93_normal.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/98_malignant.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/98_malignant.png"
+    },
+    {
+      "api": "PIL.Image.open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/99_benign.png"
+    },
+    {
+      "api": "open",
+      "path": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/audit_extract/BUSI/Train_Folder/img/99_benign.png"
+    }
+  ],
+  "batch_keys": [
+    "annotation_provenance",
+    "image",
+    "obb_corners",
+    "obb_valid",
+    "original_size",
+    "sample_id",
+    "sample_status",
+    "split",
+    "text",
+    "transform_matrix"
+  ],
+  "first_batch_shapes": {
+    "image": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "obb_corners": [
+      1,
+      1,
+      4,
+      2
+    ],
+    "obb_valid": [
+      1,
+      1
+    ],
+    "sample_status": [
+      1
+    ]
+  },
+  "forbidden_access_count": 0,
+  "sample_count": 62,
+  "status": "passed",
+  "status_enum_counts": {
+    "0": 51,
+    "1": 9,
+    "3": 2
+  },
+  "unique_sample_count": 62
+}

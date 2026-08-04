@@ -131,6 +131,7 @@ def generate_manifest(
     minimum_contour_area: float = 1.0,
     minimum_side: float = 1e-3,
     restrict_to_text_records: bool = False,
+    preserve_text_record_order: bool = False,
 ) -> list[dict[str, Any]]:
     if not split_frozen:
         raise ValueError("Refusing generation before the data split is confirmed frozen")
@@ -148,12 +149,29 @@ def generate_manifest(
     text_records = load_text_records(text_records_path)
     if restrict_to_text_records and not text_records:
         raise ValueError("restrict_to_text_records requires non-empty text records")
-    image_paths = sorted(
+    available_image_paths = sorted(
         path
         for path in images_dir.iterdir()
         if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS
         and (not restrict_to_text_records or path.stem in text_records)
     )
+    if preserve_text_record_order:
+        if not restrict_to_text_records:
+            raise ValueError(
+                "preserve_text_record_order requires restrict_to_text_records"
+            )
+        paths_by_stem: dict[str, Path] = {}
+        for path in available_image_paths:
+            if path.stem in paths_by_stem:
+                raise ValueError(f"Multiple image files for sample_id {path.stem}")
+            paths_by_stem[path.stem] = path
+        image_paths = [
+            paths_by_stem[sample_id]
+            for sample_id in text_records
+            if sample_id in paths_by_stem
+        ]
+    else:
+        image_paths = available_image_paths
     if restrict_to_text_records:
         found = {path.stem for path in image_paths}
         missing = sorted(set(text_records) - found)
@@ -298,6 +316,7 @@ def main() -> int:
     parser.add_argument("--minimum-contour-area", type=float, default=1.0)
     parser.add_argument("--minimum-side", type=float, default=1e-3)
     parser.add_argument("--restrict-to-text-records", action="store_true")
+    parser.add_argument("--preserve-text-record-order", action="store_true")
     args = parser.parse_args()
 
     fallback_provenance = {
@@ -320,6 +339,7 @@ def main() -> int:
         minimum_contour_area=args.minimum_contour_area,
         minimum_side=args.minimum_side,
         restrict_to_text_records=args.restrict_to_text_records,
+        preserve_text_record_order=args.preserve_text_record_order,
     )
     return 0
 

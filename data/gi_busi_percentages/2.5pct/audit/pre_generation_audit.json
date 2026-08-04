@@ -1,0 +1,50 @@
+{
+  "actual_counts": {
+    "test": 78,
+    "train": 62,
+    "validation": 7
+  },
+  "duplicate_image_sha256_groups": [],
+  "expected_counts": {
+    "test": 78,
+    "train": 62,
+    "validation": 7
+  },
+  "experiment_label": "2.5pct",
+  "filename_overlaps": {
+    "train_vs_test": [],
+    "train_vs_validation": [],
+    "validation_vs_test": []
+  },
+  "issues": [],
+  "missing_files": {
+    "test": {
+      "consolidated_targets": [],
+      "images": []
+    },
+    "train": {
+      "consolidated_targets": [],
+      "images": []
+    },
+    "validation": {
+      "consolidated_targets": [],
+      "images": []
+    }
+  },
+  "ordered_member_sha256": {
+    "test": "dcb9db38fff9578b859dde3f8d545ba062c2f0e174583352163fe37e4200a175",
+    "train": "e4cfed1e6fe3ef6a2f0127cc1d06e437425bcc4254de75bcadd536fc8d1c5479",
+    "validation": "27b183c72e5e96e37f57c3cc1203048f5c91257c16639133168d9f8378cfa239"
+  },
+  "source_manifest": {
+    "path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_percentages/2.5pct/audit/source_split_manifest.json",
+    "sha256": "44175e70b242af9b2658535d205a7d27754f66855586743891cd0e9f97d16f8f"
+  },
+  "source_split_label": "10pct",
+  "status": "passed",
+  "workbook_sha256": {
+    "test": "e114a8efc53d859a519d393b8cad7dabd90de5569a2962492db1898d81ca7ed4",
+    "train": "ee2820a80429f092801ef20aa8b586adc4347578b0720a32376d34871b73ffd0",
+    "validation": "b1cd89e5a504d12fcf8bef2ae9fa98ad09491517f2081609d1a7c08698d47617"
+  }
+}

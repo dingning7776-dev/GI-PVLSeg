@@ -1,0 +1,24 @@
+dataset: BUSI
+source_pool_train_count: 624
+test_workbook: Test_text_original.xlsx
+aliases:
+  - source_split_label: 10pct
+    experiment_label: 2.5pct
+    train_workbook: Train_text_10.xlsx
+    val_workbook: Val_text_10.xlsx
+    expected_counts: {train: 62, validation: 7, test: 78}
+  - source_split_label: 25pct
+    experiment_label: 5pct
+    train_workbook: Train_text_25.xlsx
+    val_workbook: Val_text_25.xlsx
+    expected_counts: {train: 156, validation: 19, test: 78}
+  - source_split_label: 50pct
+    experiment_label: 10pct
+    train_workbook: Train_text_50.xlsx
+    val_workbook: Val_text_50.xlsx
+    expected_counts: {train: 312, validation: 39, test: 78}
+  - source_split_label: 100pct
+    experiment_label: 20pct
+    train_workbook: Train_text.xlsx
+    val_workbook: Val_text.xlsx
+    expected_counts: {train: 624, validation: 78, test: 78}

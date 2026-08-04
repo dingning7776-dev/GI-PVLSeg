@@ -1,0 +1,93 @@
+{
+  "experiments": {
+    "10pct": {
+      "access_count": 625,
+      "batch_keys": [
+        "annotation_provenance",
+        "image",
+        "obb_corners",
+        "obb_valid",
+        "original_size",
+        "sample_id",
+        "sample_status",
+        "split",
+        "text",
+        "transform_matrix"
+      ],
+      "forbidden_access_count": 0,
+      "manifest_sha256": "fe0c4e2ddb79df7465607ff6cbb1a8dd01b84569b0ff82b01aadf724da901107",
+      "report_path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_percentages/10pct/audit/weak_access_audit.json",
+      "report_sha256": "ba6e09de5ad11fcad4437ada8abfbc232aa89a4c8f2a03886d516495cf086337",
+      "sample_count": 312,
+      "status": "passed",
+      "unique_sample_count": 312
+    },
+    "2.5pct": {
+      "access_count": 125,
+      "batch_keys": [
+        "annotation_provenance",
+        "image",
+        "obb_corners",
+        "obb_valid",
+        "original_size",
+        "sample_id",
+        "sample_status",
+        "split",
+        "text",
+        "transform_matrix"
+      ],
+      "forbidden_access_count": 0,
+      "manifest_sha256": "b7233e8576ccf550939f3bfe5937e10e4834c836044c4e688334f89233800e45",
+      "report_path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_percentages/2.5pct/audit/weak_access_audit.json",
+      "report_sha256": "3f114a0d56db2f92d85dce49f255bd70276dcef688f41d497a4f77e5b2fabf30",
+      "sample_count": 62,
+      "status": "passed",
+      "unique_sample_count": 62
+    },
+    "20pct": {
+      "access_count": 1249,
+      "batch_keys": [
+        "annotation_provenance",
+        "image",
+        "obb_corners",
+        "obb_valid",
+        "original_size",
+        "sample_id",
+        "sample_status",
+        "split",
+        "text",
+        "transform_matrix"
+      ],
+      "forbidden_access_count": 0,
+      "manifest_sha256": "d6eba352c447098825c7f3dc61db7841e70f67c9faf067a277cab447b04ba860",
+      "report_path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_percentages/20pct/audit/weak_access_audit.json",
+      "report_sha256": "f8e29709194f2d7c01460e878d94cf8be88a7750f7febcb556cbfe9091ffc6f5",
+      "sample_count": 624,
+      "status": "passed",
+      "unique_sample_count": 624
+    },
+    "5pct": {
+      "access_count": 313,
+      "batch_keys": [
+        "annotation_provenance",
+        "image",
+        "obb_corners",
+        "obb_valid",
+        "original_size",
+        "sample_id",
+        "sample_status",
+        "split",
+        "text",
+        "transform_matrix"
+      ],
+      "forbidden_access_count": 0,
+      "manifest_sha256": "dcb720b24b19c575c829482b44fcf3fc16ae8c214e852c69f732fff51c5443fd",
+      "report_path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_percentages/5pct/audit/weak_access_audit.json",
+      "report_sha256": "0d5bc6a1172ed9a85039c63873ba93426f0f20930e2b0d70ccf3b2a1c729e272",
+      "sample_count": 156,
+      "status": "passed",
+      "unique_sample_count": 156
+    }
+  },
+  "status": "passed"
+}
