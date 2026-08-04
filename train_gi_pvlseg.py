@@ -7,14 +7,23 @@ weak-supervision invocation must select ``foundation_only`` initialization.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
+import re
 import subprocess
 import traceback
+from collections import defaultdict
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 import torch
 import yaml
+from torch.utils.data import DataLoader, Subset
+
+from datasets.gi_eval_dataset import GIEvalDataset
+from datasets.gi_weak_dataset import GIWeakDataset
 
 from tools.audit_real_model import (
     OFFICIAL_BACKBONE_REMOTE_PATH,
@@ -48,6 +57,7 @@ from utils.gi_training_state import (
     set_reproducible_seed,
 )
 from utils.main_utils import CfgNode
+from utils.instance_responsibility import SampleAnnotationStatus, parse_annotation_status
 
 
 ROOT = Path(__file__).resolve().parent
@@ -73,18 +83,131 @@ def parse_arguments() -> argparse.Namespace:
         default="task_checkpoint_audit",
     )
     parser.add_argument("--task-checkpoint")
+    parser.add_argument("--train-manifest")
+    parser.add_argument("--validation-manifest")
+    parser.add_argument("--validation-ground-truth-dir")
+    parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
     if args.initialization == "foundation_only" and args.task_checkpoint is not None:
         parser.error("foundation_only forbids --task-checkpoint")
     if args.initialization == "task_checkpoint_audit" and args.task_checkpoint is None:
         parser.error("task_checkpoint_audit requires --task-checkpoint")
-    if not args.dry_run and args.synthetic_steps <= 0:
+    real_mode = args.train_manifest is not None
+    if real_mode:
+        if args.initialization != "foundation_only":
+            parser.error("real weak-supervision mode requires foundation_only")
+        if args.dry_run or args.synthetic_steps:
+            parser.error("real and synthetic modes are mutually exclusive")
+        if args.validation_manifest is None or args.validation_ground_truth_dir is None:
+            parser.error("real pilot requires validation manifest and ground-truth directory")
+        if args.actual_batch_size != 1:
+            parser.error("Stage 7 pilot requires actual batch size 1")
+        if not 1 <= args.epochs <= 3:
+            parser.error("Stage 7 pilot epochs must be in [1, 3]")
+    elif not args.dry_run and args.synthetic_steps <= 0:
         parser.error(
-            "real-data mode is unavailable: use --dry-run or --synthetic-steps"
+            "select --train-manifest, --dry-run, or --synthetic-steps"
         )
+    elif args.preflight_only:
+        parser.error("--preflight-only is restricted to real pilot mode")
     if args.synthetic_steps < 0:
         parser.error("--synthetic-steps cannot be negative")
     return args
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def eligible_training_indices(dataset: GIWeakDataset) -> list[int]:
+    eligible = {
+        SampleAnnotationStatus.POSITIVE_WITH_OBB,
+        SampleAnnotationStatus.CONFIRMED_NORMAL,
+    }
+    return [
+        index
+        for index, record in enumerate(dataset.records)
+        if parse_annotation_status(record["annotation_provenance"]) in eligible
+    ]
+
+
+def _move_training_batch(batch: dict[str, object], device: str) -> dict[str, object]:
+    result = dict(batch)
+    for key in ("image", "obb_corners", "obb_valid", "sample_status"):
+        result[key] = batch[key].to(device)
+    return result
+
+
+def _binary_metrics(prediction: np.ndarray, target: np.ndarray) -> tuple[float, float]:
+    prediction = np.asarray(prediction, dtype=bool)
+    target = np.asarray(target, dtype=bool)
+    if not target.any() and not prediction.any():
+        return 1.0, 1.0
+    if not target.any() or not prediction.any():
+        return 0.0, 0.0
+    from utils.SurfaceDice import (
+        compute_dice_coefficient,
+        compute_surface_dice_at_tolerance,
+        compute_surface_distances,
+    )
+
+    dsc = float(compute_dice_coefficient(target, prediction))
+    distances = compute_surface_distances(
+        target[..., None], prediction[..., None], [1, 1, 1]
+    )
+    nsd = float(compute_surface_dice_at_tolerance(distances, 2))
+    return dsc, nsd
+
+
+def evaluate_pilot(model, loader: DataLoader, *, device: str, posterior_samples: int) -> dict[str, float]:
+    model.eval()
+    dsc_values: list[float] = []
+    nsd_values: list[float] = []
+    foreground_ratios: list[float] = []
+    uncertainty_values: list[float] = []
+    empty_count = 0
+    full_count = 0
+    with torch.no_grad():
+        for batch in loader:
+            samples = model(
+                image=batch["image"].to(device),
+                text=batch["text"],
+                num_samples=posterior_samples,
+            )
+            probabilities = torch.sigmoid(samples.float()).mean(dim=1)
+            uncertainty = -(
+                probabilities * torch.log(probabilities.clamp_min(1e-8))
+                + (1.0 - probabilities)
+                * torch.log((1.0 - probabilities).clamp_min(1e-8))
+            )
+            predictions = probabilities > 0.5
+            targets = batch["ground_truth_mask"].bool()
+            for prediction, target, entropy in zip(predictions.cpu(), targets, uncertainty.cpu()):
+                dsc, nsd = _binary_metrics(prediction.numpy(), target.numpy())
+                dsc_values.append(dsc)
+                nsd_values.append(nsd)
+                ratio = float(prediction.float().mean().item())
+                foreground_ratios.append(ratio)
+                uncertainty_values.append(float(entropy.mean().item()))
+                empty_count += int(not bool(prediction.any()))
+                full_count += int(bool(prediction.all()))
+    count = len(dsc_values)
+    if count == 0:
+        raise RuntimeError("Validation loader is empty")
+    return {
+        "dsc": float(np.mean(dsc_values)),
+        "nsd": float(np.mean(nsd_values)),
+        "predicted_foreground_ratio": float(np.mean(foreground_ratios)),
+        "empty_prediction_ratio": empty_count / count,
+        "full_prediction_ratio": full_count / count,
+        "posterior_uncertainty": float(np.mean(uncertainty_values)),
+        "sample_count": count,
+    }
 
 
 def _deep_merge(destination: dict, source: dict) -> None:
@@ -169,9 +292,245 @@ def build_joint_criterion(cfg: CfgNode) -> GIJointCriterion:
 
 
 def _git_commit() -> str:
-    return subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-    ).strip()
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except subprocess.CalledProcessError:
+        pointer = (ROOT / ".git").read_text(encoding="utf-8").strip()
+        if not pointer.startswith("gitdir: "):
+            raise
+        git_dir_text = pointer.removeprefix("gitdir: ").replace("\\", "/")
+        match = re.match(r"^([A-Za-z]):/(.*)$", git_dir_text)
+        if match and Path("/proc/version").exists():
+            git_dir_text = f"/mnt/{match.group(1).lower()}/{match.group(2)}"
+        return subprocess.check_output(
+            ["git", f"--git-dir={git_dir_text}", f"--work-tree={ROOT}", "rev-parse", "HEAD"],
+            text=True,
+        ).strip()
+
+
+def run_real_pilot(
+    *,
+    args: argparse.Namespace,
+    config: CfgNode,
+    model: torch.nn.Module,
+    criterion: GIJointCriterion,
+    optimizer: torch.optim.Optimizer,
+    scheduler: torch.optim.lr_scheduler.LRScheduler,
+    scaler: torch.amp.GradScaler,
+    output_dir: Path,
+    posterior_samples: int,
+    amp: bool,
+    initialization_path: str,
+    initialization_sha256: str,
+) -> dict[str, object]:
+    if posterior_samples != 2:
+        raise RuntimeError("Stage 7 real pilot requires K=2")
+    if not amp or args.device != "cuda":
+        raise RuntimeError("Stage 7 real pilot requires CUDA AMP")
+
+    train_dataset = GIWeakDataset(args.train_manifest, output_size=(224, 224))
+    eligible_indices = eligible_training_indices(train_dataset)
+    if not eligible_indices:
+        raise RuntimeError("No eligible weak-training samples")
+    excluded_ids = [
+        record["sample_id"]
+        for index, record in enumerate(train_dataset.records)
+        if index not in set(eligible_indices)
+    ]
+    generator = torch.Generator().manual_seed(args.seed)
+    train_loader = DataLoader(
+        Subset(train_dataset, eligible_indices),
+        batch_size=1,
+        shuffle=True,
+        num_workers=0,
+        collate_fn=GIWeakDataset.collate_fn,
+        generator=generator,
+    )
+    validation_dataset = GIEvalDataset(
+        args.validation_manifest,
+        args.validation_ground_truth_dir,
+        phase="validation",
+        output_size=(224, 224),
+    )
+    validation_loader = DataLoader(
+        validation_dataset,
+        batch_size=1,
+        shuffle=False,
+        num_workers=0,
+        collate_fn=GIEvalDataset.collate_fn,
+    )
+    manifest_sha256 = sha256_file(args.train_manifest)
+    logger = ScalarJSONLLogger(output_dir / "pilot_steps.jsonl")
+    state = GITrainingState()
+    optimizer.zero_grad(set_to_none=True)
+    best_dsc: float | None = None
+    epoch_reports: list[dict[str, object]] = []
+    preflight_passed = False
+    collapse_reason: str | None = None
+    previous_allocated = torch.cuda.memory_allocated() / 2**20
+
+    for epoch in range(1, args.epochs + 1):
+        sums: defaultdict[str, float] = defaultdict(float)
+        batch_count = 0
+        local_active = False
+        global_active = False
+        for batch_index, batch in enumerate(train_loader, start=1):
+            moved = _move_training_batch(batch, args.device)
+            result = run_training_micro_step(
+                model=model,
+                criterion=criterion,
+                optimizer=optimizer,
+                scheduler=scheduler,
+                scaler=scaler,
+                state=state,
+                batch=moved,
+                posterior_samples=posterior_samples,
+                gradient_accumulation_steps=1,
+                amp=True,
+                gradient_clip_norm=(
+                    config.TRAIN.GRADIENT_CLIP_NORM
+                    if config.TRAIN.GRADIENT_CLIP_ENABLED
+                    else None
+                ),
+            )
+            step_log = dict(result.log)
+            step_log.update(epoch=epoch, batch_index=batch_index, preflight=(not preflight_passed))
+            logger.write(step_log)
+            preflight_passed = True
+            if args.preflight_only:
+                preflight_report = {
+                    "status": "passed",
+                    "mode": "one_batch_forward_backward",
+                    "initialization": "foundation_only",
+                    "actual_batch_size": 1,
+                    "posterior_samples": posterior_samples,
+                    "amp": True,
+                    "sample_id": batch["sample_id"][0],
+                    "loss_total": float(result.log["loss_total"]),
+                    "loss_gi_total": float(result.log["loss_gi_total"]),
+                    "loss_dopc_total": float(result.log["loss_dopc_total"]),
+                    "loss_ulsg_total": float(result.log["loss_ulsg_total"]),
+                    "loss_global_softcon": float(result.log["loss_global_softcon"]),
+                    "local_softcon_active": bool(result.log["local_softcon_active"]),
+                    "global_softcon_active": bool(result.log["global_softcon_active"]),
+                    "gradient_norm": float(result.log["gradient_norm"]),
+                    "peak_memory_mib": float(result.log["peak_memory"]),
+                }
+                (output_dir / "preflight_report.json").write_text(
+                    json.dumps(preflight_report, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8",
+                )
+                return preflight_report
+            batch_count += 1
+            for key in (
+                "loss_total",
+                "loss_gi_total",
+                "loss_dopc_total",
+                "loss_ulsg_total",
+                "loss_global_softcon",
+                "loss_ulsg_local_softcon",
+                "loss_ulsg_background_rank",
+            ):
+                value = float(result.log[key])
+                if not math.isfinite(value):
+                    raise FloatingPointError(f"non-finite pilot loss: {key}")
+                sums[key] += value
+            local_active = local_active or bool(result.log["local_softcon_active"])
+            global_active = global_active or bool(result.log["global_softcon_active"])
+        if local_active or global_active:
+            raise RuntimeError("B=1 pilot must keep Local/Global SoftCon inactive")
+
+        metrics = evaluate_pilot(
+            model,
+            validation_loader,
+            device=args.device,
+            posterior_samples=posterior_samples,
+        )
+        state.epoch = epoch
+        current_allocated = torch.cuda.memory_allocated() / 2**20
+        epoch_report: dict[str, object] = {
+            "epoch": epoch,
+            "train_batch_count": batch_count,
+            **{key: value / batch_count for key, value in sums.items()},
+            **metrics,
+            "local_softcon_active": False,
+            "global_softcon_active": False,
+            "allocated_memory_mib": current_allocated,
+            "allocated_growth_mib": current_allocated - previous_allocated,
+            "reserved_memory_mib": torch.cuda.memory_reserved() / 2**20,
+            "peak_memory_mib": torch.cuda.max_memory_allocated() / 2**20,
+        }
+        previous_allocated = current_allocated
+        improved = best_dsc is None or float(metrics["dsc"]) > best_dsc
+        if improved:
+            best_dsc = float(metrics["dsc"])
+        checkpoint = build_checkpoint(
+            model=model,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            grad_scaler=scaler,
+            epoch=state.epoch,
+            global_step=state.global_step,
+            micro_step=state.micro_step,
+            best_metric=best_dsc,
+            config_snapshot=dict(config),
+            official_initialization_checkpoint=initialization_path,
+            official_initialization_sha256=initialization_sha256,
+            git_commit=_git_commit(),
+            training_data_manifest_sha256=manifest_sha256,
+        )
+        save_checkpoint(output_dir / "latest.pth", checkpoint)
+        if improved:
+            save_checkpoint(output_dir / "best.pth", checkpoint)
+        if metrics["empty_prediction_ratio"] == 1.0:
+            collapse_reason = "all_validation_predictions_empty"
+        elif metrics["full_prediction_ratio"] == 1.0:
+            collapse_reason = "all_validation_predictions_foreground"
+        epoch_report["collapse_reason"] = collapse_reason
+        epoch_reports.append(epoch_report)
+        (output_dir / "pilot_report.json").write_text(
+            json.dumps(
+                {
+                    "status": "stopped_on_collapse" if collapse_reason else "running",
+                    "preflight_batch_forward_backward_passed": preflight_passed,
+                    "preflight_is_epoch1_batch1": True,
+                    "initialization": "foundation_only",
+                    "training_manifest_sha256": manifest_sha256,
+                    "train_manifest_count": len(train_dataset),
+                    "train_eligible_count": len(eligible_indices),
+                    "excluded_sample_ids": excluded_ids,
+                    "validation_count": len(validation_dataset),
+                    "actual_batch_size": 1,
+                    "posterior_samples": posterior_samples,
+                    "amp": True,
+                    "epochs_requested": args.epochs,
+                    "epochs_completed": epoch,
+                    "epoch_reports": epoch_reports,
+                    "collapse_reason": collapse_reason,
+                    "best_checkpoint": str((output_dir / "best.pth").resolve()),
+                    "latest_checkpoint": str((output_dir / "latest.pth").resolve()),
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        if collapse_reason:
+            break
+
+    final_report_path = output_dir / "pilot_report.json"
+    final_report = json.loads(final_report_path.read_text(encoding="utf-8"))
+    if collapse_reason is None:
+        final_report["status"] = "completed"
+        final_report_path.write_text(
+            json.dumps(final_report, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+    return final_report
 
 
 def main() -> None:
@@ -186,6 +545,7 @@ def main() -> None:
         or config.TRAIN.GRADIENT_ACCUMULATION_STEPS
     )
     amp = config.TRAIN.AMP if args.amp is None else args.amp
+    real_mode = args.train_manifest is not None
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable")
     set_reproducible_seed(args.seed)
@@ -255,7 +615,7 @@ def main() -> None:
         )
 
     metadata = {
-        "mode": "SYNTHETIC_AUDIT_ONLY",
+        "mode": "REAL_BUSI_PILOT" if real_mode else "SYNTHETIC_AUDIT_ONLY",
         "initialization": args.initialization,
         "dry_run": args.dry_run,
         "official_backbone": backbone_audit,
@@ -281,6 +641,23 @@ def main() -> None:
     (output_dir / "initialization.json").write_text(
         json.dumps(metadata, indent=2, sort_keys=True), encoding="utf-8"
     )
+    if real_mode:
+        report = run_real_pilot(
+            args=args,
+            config=config,
+            model=model,
+            criterion=criterion,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            scaler=scaler,
+            output_dir=output_dir,
+            posterior_samples=posterior_samples,
+            amp=bool(amp),
+            initialization_path=initialization_path,
+            initialization_sha256=initialization_sha256,
+        )
+        print("GI_REAL_PILOT=" + json.dumps(report, sort_keys=True))
+        return
     logger = ScalarJSONLLogger(output_dir / "steps.jsonl")
     optimizer.zero_grad(set_to_none=True)
     try:

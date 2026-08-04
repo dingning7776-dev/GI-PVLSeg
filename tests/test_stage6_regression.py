@@ -16,6 +16,11 @@ STAGE6_MODULES = {
     "test_gi_training_step",
     "test_stage6_regression",
 }
+LATER_STAGE_MODULES = {
+    "test_gi_foundation_only",
+    "test_gi_stage7_data",
+    "test_gi_pilot",
+}
 ORIGINAL_HASHES = {
     "trainers/layers.py": "998cf374af07bd33bea9bcb1fcae7572c067f21df3ecbe7995d6c4fb187c2776",
     "trainers/medclipseg_unimedclip.py": "3ba05d6bca6dbba71eb54bf801f7731215e6bc67df7a49bb95b8c4ecb9d0cb44",
@@ -43,7 +48,8 @@ class TestStage6Regression(unittest.TestCase):
         prior = [
             test
             for test in flatten(suite)
-            if test.__class__.__module__.split(".")[-1] not in STAGE6_MODULES
+            if test.__class__.__module__.split(".")[-1]
+            not in STAGE6_MODULES | LATER_STAGE_MODULES
         ]
         self.assertEqual(len(prior), 177)
 
