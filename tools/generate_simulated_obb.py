@@ -130,6 +130,7 @@ def generate_manifest(
     seed: int = 137,
     minimum_contour_area: float = 1.0,
     minimum_side: float = 1e-3,
+    restrict_to_text_records: bool = False,
 ) -> list[dict[str, Any]]:
     if not split_frozen:
         raise ValueError("Refusing generation before the data split is confirmed frozen")
@@ -145,11 +146,19 @@ def generate_manifest(
         }
     )
     text_records = load_text_records(text_records_path)
+    if restrict_to_text_records and not text_records:
+        raise ValueError("restrict_to_text_records requires non-empty text records")
     image_paths = sorted(
         path
         for path in images_dir.iterdir()
         if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS
+        and (not restrict_to_text_records or path.stem in text_records)
     )
+    if restrict_to_text_records:
+        found = {path.stem for path in image_paths}
+        missing = sorted(set(text_records) - found)
+        if missing:
+            raise FileNotFoundError(f"Fixed split images are missing: {missing}")
     records: list[dict[str, Any]] = []
 
     for image_path in image_paths:
@@ -158,7 +167,21 @@ def generate_manifest(
         text, text_provenance = _text_and_provenance(
             sample_id, text_records, text_template, fallback_text_provenance
         )
-        source_path = _find_source_annotation(pixel_annotations_dir, sample_id)
+        text_record = text_records.get(sample_id, {})
+        declared_status = text_record.get("sample_status")
+        status_provenance = text_record.get("status_provenance")
+        if declared_status is not None and declared_status not in {
+            "positive_with_obb",
+            "confirmed_normal",
+            "missing_or_unknown",
+            "invalid_annotation",
+        }:
+            raise ValueError(f"Invalid sample_status for {sample_id}: {declared_status!r}")
+        source_path = (
+            None
+            if declared_status == "confirmed_normal"
+            else _find_source_annotation(pixel_annotations_dir, sample_id)
+        )
         issues: list[str] = []
         instances: list[list[list[float]]] = []
         contours_found = 0
@@ -170,7 +193,9 @@ def generate_manifest(
             issues.append("image_read_failed")
         else:
             original_height, original_width = image.shape[:2]
-            if source_path is None:
+            if declared_status == "confirmed_normal":
+                status = "not_applicable"
+            elif source_path is None:
                 issues.append("source_annotation_missing")
             else:
                 source_digest = sha256_file(source_path)
@@ -199,6 +224,17 @@ def generate_manifest(
                     else:
                         status = "failed"
 
+        if declared_status == "positive_with_obb" and status != "ok":
+            sample_status = "invalid_annotation"
+        elif declared_status is not None:
+            sample_status = declared_status
+        elif status in {"ok", "partial"}:
+            sample_status = "positive_with_obb"
+        elif status in {"failed", "degenerate", "invalid"}:
+            sample_status = "invalid_annotation"
+        else:
+            sample_status = "missing_or_unknown"
+
         record = {
             "sample_id": sample_id,
             "image_path": _manifest_image_path(image_path, path_root),
@@ -208,6 +244,8 @@ def generate_manifest(
             "original_height": int(original_height),
             "split": split,
             "annotation_provenance": {
+                "sample_status": sample_status,
+                "status": status_provenance,
                 "obb": {
                     "source": "simulated_from_pixel_annotation",
                     "generator": "tools/generate_simulated_obb.py",
@@ -259,6 +297,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=137)
     parser.add_argument("--minimum-contour-area", type=float, default=1.0)
     parser.add_argument("--minimum-side", type=float, default=1e-3)
+    parser.add_argument("--restrict-to-text-records", action="store_true")
     args = parser.parse_args()
 
     fallback_provenance = {
@@ -280,6 +319,7 @@ def main() -> int:
         seed=args.seed,
         minimum_contour_area=args.minimum_contour_area,
         minimum_side=args.minimum_side,
+        restrict_to_text_records=args.restrict_to_text_records,
     )
     return 0
 

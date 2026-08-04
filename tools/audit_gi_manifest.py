@@ -23,6 +23,9 @@ ALLOWED_FIELDS = frozenset(
     }
 )
 ALLOWED_TEXT_SOURCES = frozenset({"clinical", "image-only", "obb", "template"})
+ALLOWED_SAMPLE_STATUSES = frozenset(
+    {"positive_with_obb", "confirmed_normal", "missing_or_unknown", "invalid_annotation"}
+)
 ALLOWED_SPLITS = frozenset({"train", "validation", "val", "test"})
 OBB_TEXT_ATTRIBUTES = frozenset({"class", "location", "extent", "orientation"})
 TEMPLATE_TEXT_ATTRIBUTES = frozenset({"class"})
@@ -213,13 +216,32 @@ def audit_manifest_records(records: Sequence[Mapping[str, Any]]) -> dict[str, An
 
         provenance = record.get("annotation_provenance")
         if isinstance(provenance, Mapping):
+            sample_status = provenance.get("sample_status")
+            if sample_status not in ALLOWED_SAMPLE_STATUSES:
+                issues.append(f"invalid sample_status: {sample_status!r}")
+            if (
+                sample_status == "positive_with_obb"
+                and record.get("split") == "train"
+                and not record.get("obb_corners")
+            ):
+                issues.append("positive_with_obb requires at least one OBB")
+            if sample_status == "confirmed_normal" and record.get("obb_corners"):
+                issues.append("confirmed_normal must not contain an OBB")
+            status_provenance = provenance.get("status")
+            if not isinstance(status_provenance, Mapping):
+                issues.append("sample status provenance is missing")
+            elif status_provenance.get("verified_image_level") is not True:
+                issues.append("sample status is not verified at image level")
             obb_provenance = provenance.get("obb")
             if not isinstance(obb_provenance, Mapping):
                 issues.append("OBB provenance is missing")
             else:
                 if obb_provenance.get("split_frozen") is not True:
                     issues.append("OBB provenance does not confirm a frozen split")
-                if obb_provenance.get("status") in {"failed", "partial"}:
+                if (
+                    obb_provenance.get("status") in {"failed", "partial"}
+                    and sample_status != "invalid_annotation"
+                ):
                     issues.append(f"OBB generation status is {obb_provenance.get('status')}")
 
         sample_reports.append(

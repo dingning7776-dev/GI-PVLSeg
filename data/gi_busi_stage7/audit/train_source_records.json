@@ -1,0 +1,1180 @@
+[
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "102_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "102_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "10_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "10_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "110_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "110_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "111_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "111_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "112_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "112_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "116_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "116_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "117_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "117_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "127_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "127_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "130_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "130_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "130_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "130_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "136_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "136_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "139_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "139_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "13_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "13_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "142_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "142_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "145_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "145_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "146_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "146_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "150_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "150_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "157_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "157_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "165_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "165_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "173_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "173_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "176_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "176_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "177_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "177_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "192_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "192_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "196_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "196_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "201_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "201_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "204_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "204_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "206_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "206_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "207_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "207_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "209_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "209_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "212_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "212_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "218_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "218_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "22_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "22_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "250_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "250_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "261_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "261_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "265_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "265_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "279_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "279_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "280_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "280_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "320_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "320_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "324_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "324_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "328_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "328_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "338_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "338_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "33_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "33_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "342_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "342_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "345_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "345_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "350_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "350_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "35_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "35_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "35_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "35_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "39_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "39_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "3_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "3_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "423_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "423_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "42_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "42_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "436_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "436_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "61_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "61_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "73_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "73_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "77_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "77_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "7_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "7_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "83_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "83_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "8_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "8_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "93_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "93_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "93_normal",
+    "sample_status": "confirmed_normal",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "93_normal.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "normal breast ultrasound"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "98_malignant",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "98_malignant.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  },
+  {
+    "provenance": {
+      "derived_attributes": [
+        "class"
+      ],
+      "reference": "GI-PVLSeg Stage-7 approved image-level template v1",
+      "source": "template",
+      "verified_pixel_annotation_independent": true
+    },
+    "sample_id": "99_benign",
+    "sample_status": "positive_with_obb",
+    "status_provenance": {
+      "not_inferred_from_empty_pixel_annotation": true,
+      "reference": "99_benign.png",
+      "source": "official_busi_fixed_split_filename_category",
+      "verified_image_level": true
+    },
+    "text": "breast ultrasound lesion"
+  }
+]

@@ -1,0 +1,422 @@
+{
+  "class_counts": {
+    "test": {
+      "benign": 44,
+      "malignant": 21,
+      "normal": 13
+    },
+    "train": {
+      "benign": 37,
+      "malignant": 16,
+      "normal": 9
+    },
+    "validation": {
+      "benign": 3,
+      "malignant": 3,
+      "normal": 1
+    }
+  },
+  "duplicate_image_sha256_groups": [],
+  "filename_overlaps": {
+    "train_vs_test": [],
+    "train_vs_validation": [],
+    "validation_vs_test": []
+  },
+  "issues": [],
+  "manifests": {
+    "test": {
+      "path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_stage7/eval/test.jsonl",
+      "sha256": "30accd5e6da74bec7ce9b3e831d85e2e643adc7aff0d6d7736cd48ba2d375988"
+    },
+    "train": {
+      "path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_stage7/train/weak_train.jsonl",
+      "sha256": "58423b4222fabc309e1ae06963a2c89d354f295ede611bfabbf97be9e58602ad"
+    },
+    "validation": {
+      "path": "/mnt/f/Codex/worktrees/dd15/GI-PVLSeg/data/gi_busi_stage7/eval/validation.jsonl",
+      "sha256": "549c4c7a8d06ac192717be9d03fe377df964c84a14315058799b3e91e0b507d0"
+    }
+  },
+  "multimask_conclusion": "The supplied official preprocessed archive contains one consolidated label filename per image and no raw _mask/_mask_N files.",
+  "pairing": {
+    "test": {
+      "full_filename_sets_equal": true,
+      "full_image_count": 78,
+      "full_target_count": 78,
+      "preprocessed_one_target_per_image": true,
+      "raw_multimask_suffix_count": 0,
+      "selected_missing_images": [],
+      "selected_missing_targets": []
+    },
+    "train": {
+      "full_filename_sets_equal": true,
+      "full_image_count": 624,
+      "full_target_count": 624,
+      "preprocessed_one_target_per_image": true,
+      "raw_multimask_suffix_count": 0,
+      "selected_missing_images": [],
+      "selected_missing_targets": []
+    },
+    "validation": {
+      "full_filename_sets_equal": true,
+      "full_image_count": 78,
+      "full_target_count": 78,
+      "preprocessed_one_target_per_image": true,
+      "raw_multimask_suffix_count": 0,
+      "selected_missing_images": [],
+      "selected_missing_targets": []
+    }
+  },
+  "source_split_json": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/.spreadsheet_audit/BUSI_10_split_rows.json",
+  "source_split_json_sha256": "15add3bcb13a5561e55ffc9daafb92b920f9deab3c9980c028612fb69c1495dc",
+  "split_counts": {
+    "test": 78,
+    "train": 62,
+    "validation": 7
+  },
+  "split_filename_sha256": {
+    "test": "dcb9db38fff9578b859dde3f8d545ba062c2f0e174583352163fe37e4200a175",
+    "train": "e4cfed1e6fe3ef6a2f0127cc1d06e437425bcc4254de75bcadd536fc8d1c5479",
+    "validation": "27b183c72e5e96e37f57c3cc1203048f5c91257c16639133168d9f8378cfa239"
+  },
+  "status": "passed",
+  "text_protocol": {
+    "normal": "normal breast ultrasound",
+    "positive": "breast ultrasound lesion"
+  },
+  "train_eligible_count": 60,
+  "train_ineligible_sample_ids": [
+    "35_benign",
+    "73_malignant"
+  ],
+  "train_manifest_audit": {
+    "allowed_text_sources": [
+      "clinical",
+      "image-only",
+      "obb",
+      "template"
+    ],
+    "blocked_count": 0,
+    "passed_count": 62,
+    "sample_count": 62,
+    "samples": [
+      {
+        "issues": [],
+        "sample_id": "102_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "10_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "110_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "111_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "112_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "116_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "117_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "127_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "130_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "130_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "136_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "139_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "13_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "142_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "145_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "146_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "150_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "157_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "165_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "173_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "176_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "177_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "192_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "196_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "201_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "204_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "206_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "207_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "209_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "212_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "218_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "22_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "250_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "261_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "265_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "279_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "280_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "320_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "324_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "328_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "338_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "33_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "342_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "345_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "350_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "35_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "35_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "39_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "3_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "423_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "42_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "436_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "61_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "73_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "77_benign",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "7_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "83_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "8_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "93_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "93_normal",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "98_malignant",
+        "status": "passed"
+      },
+      {
+        "issues": [],
+        "sample_id": "99_benign",
+        "status": "passed"
+      }
+    ],
+    "status": "passed"
+  },
+  "train_obb_instance_count": 53,
+  "train_status_counts": {
+    "confirmed_normal": 9,
+    "invalid_annotation": 2,
+    "positive_with_obb": 51
+  }
+}

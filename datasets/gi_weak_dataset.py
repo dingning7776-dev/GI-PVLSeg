@@ -17,6 +17,7 @@ from utils.obb_geometry import (
     transform_obbs,
     warp_image_cv2,
 )
+from utils.instance_responsibility import status_tensor_from_provenance
 
 
 class GIWeakDataset(Dataset):
@@ -82,6 +83,9 @@ class GIWeakDataset(Dataset):
             "sample_id": record["sample_id"],
             "split": record["split"],
             "annotation_provenance": record["annotation_provenance"],
+            "sample_status": status_tensor_from_provenance(
+                [record["annotation_provenance"]]
+            )[0],
             "transform_matrix": torch.as_tensor(transform_matrix, dtype=torch.float64),
             "original_size": torch.tensor(source_size, dtype=torch.int64),
         }
@@ -107,6 +111,7 @@ class GIWeakDataset(Dataset):
             "sample_id": [item["sample_id"] for item in items],
             "split": [item["split"] for item in items],
             "annotation_provenance": [item["annotation_provenance"] for item in items],
+            "sample_status": torch.stack([item["sample_status"] for item in items]),
             "transform_matrix": torch.stack([item["transform_matrix"] for item in items]),
             "original_size": torch.stack([item["original_size"] for item in items]),
         }

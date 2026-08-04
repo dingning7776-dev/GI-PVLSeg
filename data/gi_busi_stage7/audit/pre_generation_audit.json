@@ -1,0 +1,69 @@
+{
+  "class_counts": {
+    "test": {
+      "benign": 44,
+      "malignant": 21,
+      "normal": 13
+    },
+    "train": {
+      "benign": 37,
+      "malignant": 16,
+      "normal": 9
+    },
+    "validation": {
+      "benign": 3,
+      "malignant": 3,
+      "normal": 1
+    }
+  },
+  "duplicate_image_sha256_groups": [],
+  "filename_overlaps": {
+    "train_vs_test": [],
+    "train_vs_validation": [],
+    "validation_vs_test": []
+  },
+  "issues": [],
+  "multimask_conclusion": "The supplied official preprocessed archive contains one consolidated label filename per image and no raw _mask/_mask_N files.",
+  "pairing": {
+    "test": {
+      "full_filename_sets_equal": true,
+      "full_image_count": 78,
+      "full_target_count": 78,
+      "preprocessed_one_target_per_image": true,
+      "raw_multimask_suffix_count": 0,
+      "selected_missing_images": [],
+      "selected_missing_targets": []
+    },
+    "train": {
+      "full_filename_sets_equal": true,
+      "full_image_count": 624,
+      "full_target_count": 624,
+      "preprocessed_one_target_per_image": true,
+      "raw_multimask_suffix_count": 0,
+      "selected_missing_images": [],
+      "selected_missing_targets": []
+    },
+    "validation": {
+      "full_filename_sets_equal": true,
+      "full_image_count": 78,
+      "full_target_count": 78,
+      "preprocessed_one_target_per_image": true,
+      "raw_multimask_suffix_count": 0,
+      "selected_missing_images": [],
+      "selected_missing_targets": []
+    }
+  },
+  "source_split_json": "/mnt/f/code_again(daima fuxian)/MedCLIPSeg/reproduction/.spreadsheet_audit/BUSI_10_split_rows.json",
+  "source_split_json_sha256": "15add3bcb13a5561e55ffc9daafb92b920f9deab3c9980c028612fb69c1495dc",
+  "split_counts": {
+    "test": 78,
+    "train": 62,
+    "validation": 7
+  },
+  "split_filename_sha256": {
+    "test": "dcb9db38fff9578b859dde3f8d545ba062c2f0e174583352163fe37e4200a175",
+    "train": "e4cfed1e6fe3ef6a2f0127cc1d06e437425bcc4254de75bcadd536fc8d1c5479",
+    "validation": "27b183c72e5e96e37f57c3cc1203048f5c91257c16639133168d9f8378cfa239"
+  },
+  "status": "passed"
+}

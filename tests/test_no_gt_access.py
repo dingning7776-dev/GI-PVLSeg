@@ -25,6 +25,13 @@ from tools.generate_simulated_obb import generate_manifest
 
 def valid_provenance(status: str = "ok") -> dict:
     return {
+        "sample_status": (
+            "positive_with_obb" if status == "ok" else "missing_or_unknown"
+        ),
+        "status": {
+            "source": "synthetic_test_image_level_status",
+            "verified_image_level": True,
+        },
         "obb": {
             "source": "simulated_from_pixel_annotation",
             "generator": "tools/generate_simulated_obb.py",
@@ -150,6 +157,7 @@ class TestNoGroundTruthAccess(unittest.TestCase):
                 "sample_id",
                 "split",
                 "annotation_provenance",
+                "sample_status",
                 "transform_matrix",
                 "original_size",
             }
@@ -158,6 +166,7 @@ class TestNoGroundTruthAccess(unittest.TestCase):
             self.assertEqual(tuple(batch["image"].shape), (2, 3, 224, 224))
             self.assertEqual(tuple(batch["obb_corners"].shape), (2, 1, 4, 2))
             self.assertEqual(tuple(batch["obb_valid"].shape), (2, 1))
+            self.assertEqual(tuple(batch["sample_status"].shape), (2,))
             self.assertGreaterEqual(len(access_log), 5)
             print("FILE_ACCESS_AUDIT=" + json.dumps(access_log, sort_keys=True))
             print(
