@@ -74,11 +74,17 @@ class TestULSGBaselineRegression(unittest.TestCase):
         )
         self.assertIsNone(output.semantic_aux)
 
-    def test_ulsg_is_not_connected_to_training_entry(self):
+    def test_ulsg_connects_only_through_independent_joint_criterion(self):
         train_source = (ROOT / "train.py").read_text(encoding="utf-8")
         self.assertNotIn("ULSG", train_source)
+        original_registry = (ROOT / "trainers/__init__.py").read_text(encoding="utf-8")
+        self.assertNotIn("ULSG", original_registry)
+        joint_source = (ROOT / "trainers/gi_joint_criterion.py").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("ULSGCriterion", joint_source)
         config = (ROOT / "configs/GI_PVLSEG_BUSI.yaml").read_text(encoding="utf-8")
-        self.assertIn("CONNECTED_TO_TRAIN_LOOP: false", config)
+        self.assertIn("CONNECTED_TO_TRAIN_LOOP: true", config)
 
     def test_model_signature_and_k1_contract_remain_stable(self):
         self.assertEqual(

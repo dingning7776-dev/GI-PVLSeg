@@ -75,6 +75,37 @@ class TestGITrainingStep(unittest.TestCase):
             result.joint_output.diagnostics["dopc_geometry_dtype"], "torch.float32"
         )
 
+    def test_each_joint_component_reaches_trainable_parameters(self):
+        stack = tiny_training_stack()
+        model, criterion = stack[:2]
+        batch = tiny_batch(2)
+        outputs = model(batch["image"], batch["text"], num_samples=2)
+        joint = criterion(
+            outputs,
+            batch["obb_corners"],
+            batch["obb_valid"],
+            batch["sample_status"],
+            (64, 64),
+        )
+        parameters = [value for value in model.parameters() if value.requires_grad]
+        gradient_sums = {}
+        for name, loss in (
+            ("gi", joint.loss_gi_total),
+            ("dopc", joint.loss_dopc_total),
+            ("ulsg", joint.loss_ulsg_total),
+            ("global_softcon", joint.loss_global_softcon),
+        ):
+            gradients = torch.autograd.grad(
+                loss, parameters, retain_graph=True, allow_unused=True
+            )
+            gradient_sums[name] = sum(
+                float(gradient.detach().abs().sum())
+                for gradient in gradients
+                if gradient is not None
+            )
+            self.assertGreater(gradient_sums[name], 0.0, name)
+        print("GI_COMPONENT_GRADIENT_SUMS=" + repr(gradient_sums))
+
     def test_scheduler_steps_only_at_accumulation_boundary(self):
         stack = tiny_training_stack()
         scheduler = stack[3]

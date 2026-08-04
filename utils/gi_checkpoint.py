@@ -73,6 +73,10 @@ def build_checkpoint(
     git_commit: str,
     training_data_manifest_sha256: str = SYNTHETIC_MANIFEST_SHA256,
 ) -> dict[str, object]:
+    if micro_step != 0:
+        raise RuntimeError(
+            "Checkpoint saving is allowed only at an accumulation boundary"
+        )
     checkpoint: dict[str, object] = {
         "format_version": FORMAT_VERSION,
         "model": model.state_dict(),

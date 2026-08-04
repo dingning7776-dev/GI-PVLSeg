@@ -302,6 +302,9 @@ def run_training_micro_step(
         "valid_dopc_instances": joint.diagnostics["valid_dopc_instances"],
         "valid_ulsg_samples": joint.diagnostics["valid_ulsg_samples"],
         "gradient_norm": grad_norm,
+        "gradient_norm_is_scaled": bool(
+            amp and device.type == "cuda" and not optimizer_stepped
+        ),
         "learning_rate": learning_rate,
         "scaler_scale": scaler.get_scale(),
         "optimizer_stepped": optimizer_stepped,

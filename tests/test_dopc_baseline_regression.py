@@ -73,10 +73,15 @@ class TestDOPCBaselineRegression(unittest.TestCase):
         self.assertNotIn("DOPCCriterion", model_source)
         self.assertNotIn("dopc_criterion", model_source)
 
-    def test_stage3_does_not_register_or_modify_original_entrypoints(self):
+    def test_later_training_entry_remains_independent_of_original_entrypoints(self):
         status = (ROOT / "trainers/__init__.py").read_text(encoding="utf-8")
         self.assertNotIn("DOPC", status)
-        self.assertFalse((ROOT / "train_gi_pvlseg.py").exists())
+        self.assertNotIn("GIJointCriterion", status)
+        gi_entry = ROOT / "train_gi_pvlseg.py"
+        self.assertTrue(gi_entry.is_file())
+        entry_source = gi_entry.read_text(encoding="utf-8")
+        self.assertIn("GIJointCriterion", entry_source)
+        self.assertNotIn("DatasetSegmentation", entry_source)
 
 
 if __name__ == "__main__":

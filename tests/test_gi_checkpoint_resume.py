@@ -70,6 +70,12 @@ class TestGICheckpointResume(unittest.TestCase):
         self.assertTrue(checkpoint["scheduler"])
         self.assertEqual(checkpoint["grad_scaler"], {})
 
+    def test_checkpoint_rejects_unstored_accumulated_gradients(self):
+        stack = tiny_training_stack()
+        stack[5].micro_step = 1
+        with self.assertRaisesRegex(RuntimeError, "accumulation boundary"):
+            self._checkpoint(stack)
+
     def test_three_plus_three_replays_continuous_six(self):
         reference = tiny_training_stack(seed=123)
         reference_losses = train_steps(reference, 6)
@@ -95,19 +101,41 @@ class TestGICheckpointResume(unittest.TestCase):
 
         self.assertEqual(split_losses, reference_losses[:3])
         self.assertEqual(resumed_losses, reference_losses[3:])
+        parameter_max_error = 0.0
         for key, tensor in reference[0].state_dict().items():
             torch.testing.assert_close(tensor, resumed[0].state_dict()[key], rtol=0, atol=0)
+            parameter_max_error = max(
+                parameter_max_error,
+                float((tensor - resumed[0].state_dict()[key]).abs().max()),
+            )
         reference_optimizer = reference[2].state_dict()
         resumed_optimizer = resumed[2].state_dict()
         self.assertEqual(reference_optimizer["param_groups"], resumed_optimizer["param_groups"])
+        optimizer_max_error = 0.0
         for first, second in zip(
             state_tensors(reference_optimizer["state"]),
             state_tensors(resumed_optimizer["state"]),
         ):
             torch.testing.assert_close(first, second, rtol=0, atol=0)
+            optimizer_max_error = max(
+                optimizer_max_error, float((first - second).abs().max())
+            )
         self.assertEqual(reference[3].state_dict(), resumed[3].state_dict())
         self.assertEqual(reference[4].state_dict(), resumed[4].state_dict())
         self.assertEqual(resumed[5].global_step, 6)
+        print(
+            "GI_CHECKPOINT_REPLAY="
+            + repr(
+                {
+                    "parameter_max_error": parameter_max_error,
+                    "optimizer_max_error": optimizer_max_error,
+                    "loss_sequence_max_error": max(
+                        abs(first - second)
+                        for first, second in zip(resumed_losses, reference_losses[3:])
+                    ),
+                }
+            )
+        )
 
     def test_strict_model_mismatch_is_rejected(self):
         stack = tiny_training_stack()

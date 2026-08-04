@@ -41,7 +41,7 @@ TRANSFORM:
   SEED: 137
 
 MODEL_CONTRACT:
-  CONNECTED: false
+  CONNECTED: true
   OBB_IN_FORWARD: false
   OBB_AS_ATTENTION_MASK: false
   FROZEN_VISION_ENCODER: true
@@ -77,7 +77,7 @@ LOSS:
     STD_FLOOR: 0.25                 # initial engineering value; not experimentally optimized
     MAX_MEAN_STD: 0.8               # initial engineering value; not experimentally optimized
     SOFT_MARGIN_PIXELS: 32.0        # initial engineering value; not experimentally optimized
-    CONNECTED_TO_TRAIN_LOOP: false
+    CONNECTED_TO_TRAIN_LOOP: true
   DOPC:
     ENABLED: true
     CENTER_WEIGHT: 1.0                       # initial engineering value; not experimentally optimized
@@ -100,7 +100,7 @@ LOSS:
     INSTANCE_SUPPORT_MARGIN_PIXELS: 8.0      # initial engineering value; not experimentally optimized
     FAR_BACKGROUND_MARGIN_PIXELS: 16.0       # initial engineering value; not experimentally optimized
     GEOMETRY_MASS_FLOOR: 0.01                # initial engineering value; not experimentally optimized
-    CONNECTED_TO_TRAIN_LOOP: false
+    CONNECTED_TO_TRAIN_LOOP: true
   ULSG:
     ENABLED: true
     LOCAL_WEIGHT: 1.0                       # initial engineering value; not experimentally optimized
@@ -119,10 +119,10 @@ LOSS:
     INSIDE_SUPPORT_THRESHOLD: 0.5           # initial engineering value; not experimentally optimized
     SOFT_MARGIN_PIXELS: 16.0                # initial engineering value; not experimentally optimized
     DETACH_RELIABILITY_WEIGHTS: true
-    CONNECTED_TO_TRAIN_LOOP: false
+    CONNECTED_TO_TRAIN_LOOP: true
 
 CRITERION_PLACEHOLDERS:
-  CONNECTED: false
+  CONNECTED: true
   ONLY_COMPONENT_ALLOWED_TO_CONSUME_OBB: true
   GI_PVL:
     ENABLED: true
@@ -143,7 +143,9 @@ CRITERION_PLACEHOLDERS:
     ENABLED: true
 
 RUNTIME:
-  TRAINING_ENABLED: true
+  TRAINING_ENABLED: false
+  REAL_DATA_TRAINING_ENABLED: false
+  SYNTHETIC_OPTIMIZATION_ENABLED: true
   CHECKPOINT_DOWNLOAD_ENABLED: false
   CUDA_ENABLED: true
   SYNTHETIC_AUDIT_ONLY: true
