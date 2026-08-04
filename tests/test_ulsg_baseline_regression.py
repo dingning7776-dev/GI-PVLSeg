@@ -30,12 +30,12 @@ class TestULSGBaselineRegression(unittest.TestCase):
         suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
         self.assertEqual(suite.countTestCases(), 104)
 
-    def test_stage3_criterion_and_geometry_files_are_byte_identical(self):
+    def test_stage3_files_match_authorized_numerical_baseline(self):
         expected = {
             "trainers/gi_attention_criterion.py": "590451d31e28f59794669e2701f4e69284574e1a151f1fb14766f4365b13ad45",
             "trainers/dopc_criterion.py": "47946bb3df948af02b6f9f66cadca7e8d72c0950cd1fb48c79ddb16c5b1b682f",
             "trainers/posterior_outputs.py": "48f05c06c89869b016c27f7cb559d4b01040a3f01da1ee58bb436d4f42812d7e",
-            "utils/posterior_geometry.py": "b6e12878ccf0a9b60069f5bf41917f22fc73e4cee1a1fbf729e750ec41bbe023",
+            "utils/posterior_geometry.py": "9e07dbfeab8c2be4b0366270bd0480567c17c94d984df812f412277af62eab23",
             "utils/instance_responsibility.py": "57c6d3e9e73439eba307e44d04a4adf8f615ca56e43a261e4df08e01a66cc3e0",
         }
         for relative, digest in expected.items():

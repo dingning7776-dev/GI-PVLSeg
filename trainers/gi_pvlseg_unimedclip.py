@@ -288,22 +288,39 @@ class GICustomCLIP(nn.Module):
             patch_features = patch_features / patch_features.norm(
                 dim=-1, keepdim=True
             )
-            patch_mean = patch_features.mean(dim=1)
-            logits_per_image = (patch_mean @ text_features.T) / self.temperature
-            logits_per_text = (text_features @ patch_mean.T) / self.temperature
-            with torch.no_grad():
-                text_similarity = (text_features @ text_features.T) / self.temperature
-                text_similarity = text_similarity / text_similarity.norm(
-                    dim=-1, keepdim=True
+            # Keep the original SoftCon algebra, but evaluate its normalization,
+            # similarities and cross-entropies in FP32.  With B=2 the default
+            # GradScaler scale (65536) can overflow the FP16 normalization
+            # backward before unscale even though the unscaled gradient is
+            # finite.  Moving this reduction boundary to FP32 preserves AMP for
+            # the model while preventing a false first-step overflow.
+            with torch.autocast(device_type=image.device.type, enabled=False):
+                softcon_patch_features = F.normalize(
+                    image_features[:, 1:, :].float(), dim=-1
                 )
-                soft_targets = F.softmax(text_similarity, dim=-1)
-            loss_image_to_text = self.soft_cross_entropy(
-                logits_per_image, soft_targets
-            )
-            loss_text_to_image = self.soft_cross_entropy(
-                logits_per_text, soft_targets.T
-            )
-            softcon_loss = (loss_image_to_text + loss_text_to_image) / 2
+                softcon_text_features = text_features.float()
+                patch_mean = softcon_patch_features.mean(dim=1)
+                logits_per_image = (
+                    patch_mean @ softcon_text_features.T
+                ) / self.temperature
+                logits_per_text = (
+                    softcon_text_features @ patch_mean.T
+                ) / self.temperature
+                with torch.no_grad():
+                    text_similarity = (
+                        softcon_text_features @ softcon_text_features.T
+                    ) / self.temperature
+                    text_similarity = text_similarity / text_similarity.norm(
+                        dim=-1, keepdim=True
+                    )
+                    soft_targets = F.softmax(text_similarity, dim=-1)
+                loss_image_to_text = self.soft_cross_entropy(
+                    logits_per_image, soft_targets
+                )
+                loss_text_to_image = self.soft_cross_entropy(
+                    logits_per_text, soft_targets.T
+                )
+                softcon_loss = (loss_image_to_text + loss_text_to_image) / 2
             semantic_aux = None
             if self.return_semantic_aux_during_train:
                 semantic_text_features = F.normalize(text_features, dim=-1)

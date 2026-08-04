@@ -58,6 +58,7 @@ VARIANTS = (
     "no_far_background",
 )
 SLIM_CHECKPOINT_FORMAT = "gi_formal_foundation_delta_v1"
+FORMAL_AMP_INIT_SCALE = 4096.0
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -313,7 +314,12 @@ def run(args: argparse.Namespace) -> dict[str, object]:
         scheduler_t_max=config.TRAIN.SCHEDULER_T_MAX,
         scheduler_eta_min=config.TRAIN.SCHEDULER_ETA_MIN,
     )
-    scaler = torch.amp.GradScaler("cuda", enabled=True)
+    # The full unweighted B=2 SoftCon diagnostic overflows FP16 activation
+    # gradients at PyTorch's default 65536 scale.  A conservative fixed initial
+    # scale avoids a mandatory skipped first step; GradScaler remains dynamic.
+    scaler = torch.amp.GradScaler(
+        "cuda", enabled=True, init_scale=FORMAL_AMP_INIT_SCALE
+    )
 
     train_dataset = GIWeakDataset(args.train_manifest, output_size=(224, 224))
     eligible_indices = eligible_training_indices(train_dataset)
@@ -383,6 +389,7 @@ def run(args: argparse.Namespace) -> dict[str, object]:
         "train_posterior_samples": args.train_posterior_samples,
         "eval_posterior_samples": args.eval_posterior_samples,
         "amp": True,
+        "amp_initial_scale": FORMAL_AMP_INIT_SCALE,
         "gradient_accumulation_steps": 1,
         "train_eligible_count": len(eligible_indices),
         "train_excluded_count": len(train_dataset) - len(eligible_indices),

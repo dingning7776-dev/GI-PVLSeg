@@ -72,26 +72,24 @@ def _symmetric_2d_geometry(covariance: torch.Tensor, eps: float):
     yy = covariance[..., 1, 1]
     difference = xx - yy
     double_cross = 2.0 * xy
-    discriminant = torch.sqrt(
-        torch.clamp(difference.square() + double_cross.square(), min=0.0)
-    )
+    # Analytic 2x2 geometry avoids eigenvector backward through ``eigh``.  A
+    # strictly positive FP32 radicand is still required: masked/isotropic
+    # instances otherwise evaluate sqrt(0), where a zero upstream derivative
+    # becomes 0 * inf in SqrtBackward0.
+    squared_gap = difference.square() + double_cross.square()
+    discriminant = torch.sqrt(squared_gap + eps)
     trace = xx + yy
     major_eigenvalue = torch.clamp(0.5 * (trace + discriminant), min=0.0)
     minor_eigenvalue = torch.clamp(0.5 * (trace - discriminant), min=0.0)
-    major_scale = torch.sqrt(major_eigenvalue)
-    minor_scale = torch.sqrt(minor_eigenvalue)
-    orientation_norm = torch.sqrt(difference.square() + double_cross.square())
+    major_scale = torch.sqrt(major_eigenvalue.clamp_min(eps))
+    minor_scale = torch.sqrt(minor_eigenvalue.clamp_min(eps))
+    orientation_norm = torch.sqrt(squared_gap + eps)
     orientation_vec = torch.stack(
         (
-            difference / orientation_norm.clamp_min(eps),
-            double_cross / orientation_norm.clamp_min(eps),
+            difference / orientation_norm,
+            double_cross / orientation_norm,
         ),
         dim=-1,
-    )
-    default_orientation = torch.zeros_like(orientation_vec)
-    default_orientation[..., 0] = 1.0
-    orientation_vec = torch.where(
-        (orientation_norm > eps)[..., None], orientation_vec, default_orientation
     )
     anisotropy = (major_scale - minor_scale) / (
         major_scale + minor_scale + eps

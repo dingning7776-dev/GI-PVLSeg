@@ -33,6 +33,8 @@ class TestGIFormalTrainingContract(unittest.TestCase):
         self.assertEqual(args.train_posterior_samples, 2)
         self.assertEqual(args.eval_posterior_samples, 30)
         self.assertEqual(args.epochs, 100)
+        self.assertEqual(formal.FORMAL_AMP_INIT_SCALE, 4096.0)
+        self.assertLess(formal.FORMAL_AMP_INIT_SCALE, 65536.0)
 
     def test_task_checkpoint_is_not_an_argument(self):
         with mock.patch.object(sys, "argv", self._arguments() + ["--task-checkpoint", "task.pth"]), self.assertRaises(SystemExit):
