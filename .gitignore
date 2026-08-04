@@ -1,1 +1,5 @@
 outputs/
+
+# Python cache
+__pycache__/
+*.py[cod]
